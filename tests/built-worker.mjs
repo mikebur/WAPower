@@ -1,7 +1,7 @@
 // Run after the production build with "node tests/built-worker.mjs".
 import {readFileSync,existsSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
-import site from '../dist/server/index.js'
+import site from '../scripts/node-worker.mjs'
 import next from '../data/districts.json' with {type:'json'}
 import serving from '../data/previous.json' with {type:'json'}
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date())
