@@ -3,7 +3,7 @@ import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import {execFile} from 'node:child_process'
 import {extname} from 'node:path'
-import site from '../dist/server/index.js'
+import site from './node-worker.mjs'
 
 const types={'.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'}
 const loopback='127.0.0.1'

@@ -21,6 +21,14 @@ The connected review serves the built site and its real lookup route on your com
 
 Share this tool offers Text message, Email and Copy. All three use the same short invitation and a clearly marked link placeholder in the offline review. The hosted app uses the HTTPS site root and leaves out page paths, query strings, form data and drafts. On Apple devices supporting the system share sheet, select Messages there. Copy is available if the messaging or email app does not prefill the text. No recipient is preselected.
 
+## Dependency maintenance
+
+Use Node.js 24 for local checks and CI. Wrangler requires at least Node.js 22.19. After dependency updates, run `npm audit --package-lock-only` with development dependencies included and follow the [PR checks](../README.md#check-a-change).
+
+Two overrides keep transitive dependencies on patched releases. The Drizzle tooling uses an older esbuild through `@esbuild-kit/core-utils`. Satori pins an older fflate in its 0.7 line. Recheck these dependencies when upgrading their parents and remove the overrides when the upstream versions pass the audit on their own.
+
+The Node-only review server and compiled Worker checks share `scripts/node-worker.mjs`. It supplies the missing optional Cloudflare tracing export while Node imports the Worker. Cloudflare runs the original production bundle directly.
+
 ## Visual layout and controls
 
 The interface uses a bundled forest photograph, translucent panels, responsive action cards and the existing draft editor. Reading controls change text size and contrast for the current page. The optional outage experience is in the address form. Instructions stay in the header on a phone. The offline review embeds the same photograph without requesting it from the network.
