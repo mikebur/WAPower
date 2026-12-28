@@ -32,9 +32,11 @@ Address matching requires internet access. While you type, the suggestion servic
 
 Names, personal stories and drafts stay in the browser during lookup. Copying or opening a draft passes that text to your clipboard or email app. Providers may log requests, and messages to public agencies may become public records. [Read how lookup and storage work](docs/maintenance.md#lookup-and-privacy).
 
+The footer shows recorded **First browser visits** and **Addresses submitted**. A shared yes/no flag in browser storage prevents ordinary reloads from adding visits. A person using another browser or clearing site data can count again. Address submissions include repeat searches and unsuccessful matches. The counters store no personal information. [See what counts and what can be missed](docs/maintenance.md#footer-counts).
+
 ## Run locally
 
-Use **Node.js 24 and npm 11** to match the setup tested on macOS and Linux. Local development requires no hosting account, database or API key.
+Use **Node.js 24 and npm 11** to match the setup tested on macOS and Linux. Local development requires no hosting account or API key. Wrangler provides local D1 storage for the optional footer counts.
 
 1. On the repository page, choose **Code** and copy the clone URL or download and extract the source archive. If you plan to contribute, use a Git clone. To reproduce a specific revision, check out its commit before installing dependencies.
 2. Open a terminal in the directory containing both `package.json` and `package-lock.json`. Run the following commands.
@@ -69,6 +71,17 @@ The Worker check uses recorded responses. To try the built app, choose one optio
 | Review a live lookup locally | `node scripts/connected-review.mjs` | Open the printed loopback URL. Leave the process running while you review. |
 | Run the built Worker in Wrangler | `npm start` | Open the local URL Wrangler prints. Stop with Control-C. |
 | Review without sending lookup requests | `node scripts/offline-review.mjs WA-Power-Review.html` | Open the generated HTML file. Only the bundled public samples work. |
+
+### Preview the footer counts
+
+After `npm run build`, run this migration **once per fresh local database** and start the Worker. Skip the migration if you already applied it.
+
+```sh
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_usage_totals.sql
+npm start
+```
+
+Reload the page in the same browser and check that the first count stays steady. Submit a sample lookup and check the second count. The local database is separate from production. Without a working database, the footer shows **Unavailable** and lookup still works. The connected Node preview has no D1 binding. The offline export omits the counters.
 
 ## Optional isolated container preview
 

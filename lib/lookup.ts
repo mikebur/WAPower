@@ -152,7 +152,7 @@ async function kingDistrict(geo:Geo,fetcher:Fetcher){
 }
 
 const json=(data:object,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}})
-export async function lookupRequest(req:Request,fetcher:Fetcher=fetch,now:Date=new Date()){
+export async function lookupRequest(req:Request,fetcher:Fetcher=fetch,now:Date=new Date(),onSubmission?:()=>Promise<unknown>){
   if(!req.headers.get('content-type')?.includes('application/json'))return json({error:'Use a JSON request.'},415)
   if(Number(req.headers.get('content-length'))>4096)return json({error:'Please shorten your address.'},413)
   const raw=await req.text()
@@ -161,6 +161,8 @@ export async function lookupRequest(req:Request,fetcher:Fetcher=fetch,now:Date=n
   try{values=JSON.parse(raw)}catch{return json({error:'Check the form and try again.'},400)}
   const street=text(values?.street),place=text(values?.city),zip=text(values?.zip)
   if(!street||street.length>125||!place||place.length>60||!/^98\d{3}$|^99[0-4]\d{2}$/.test(zip))return json({error:'Enter a street address, city and five-digit Washington ZIP code.'},400)
+  // Count a validated submission even if the geocoder later finds no match.
+  try{await onSubmission?.()}catch{/* A counter outage must never prevent lookup. */}
   let geo:Geo|null
   try{
     const url='https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address='+encodeURIComponent(street+', '+place+', WA '+zip)+'&benchmark=Public_AR_Current&vintage=Current_Current&format=json'
