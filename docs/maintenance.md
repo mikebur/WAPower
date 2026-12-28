@@ -1,6 +1,6 @@
 # WA Power Accountability maintenance guide
 
-See the [README](../README.md) for setup. The public `.openai/hosting.json` contains local binding settings only. The project uses Vinext and a Cloudflare Worker. No API key, database, analytics, background jobs or email delivery service is required.
+See the [README](../README.md) for setup. The public `.openai/hosting.json` contains local binding settings only. The project uses Vinext and a Cloudflare Worker. The footer uses a D1 database. No API key, third-party analytics, background jobs or email delivery service is required.
 
 ## Run locally
 
@@ -41,7 +41,19 @@ While the street field is active, pausing for 420 ms after entering a house numb
 
 Only submitting Find My Officials sends a POST to `/api/lookup`. The body includes street, mailing city and the first five ZIP digits. Common trailing apartment or suite numbers and ZIP+4 suffixes are stripped for lookup. The Worker forwards the address to the U.S. Census Geocoder, sends coordinates to King County GIS only for addresses there, and checks two public legislative directories without sending address details to either one. Responses use private, no-store. The Worker caches only the public roster and directory, for up to 15 minutes. Lookup providers may keep request logs under their own policies. The offline export replaces the network function with sample matching and blocks outgoing connections and native form submissions with its content security policy.
 
-The browser builds drafts locally. The app stores only completed checklist IDs in local storage. The host still receives ordinary connection metadata. External contact searches can include the city or county. Opening a draft passes it to the mail handler, and copying uses the device clipboard. These can sync independently of the site. UTC public comments become public records.
+The browser builds drafts locally. The app stores completed checklist IDs and a shared first-visit flag in local storage. The host still receives ordinary connection metadata. External contact searches can include the city or county. Opening a draft passes it to the mail handler, and copying uses the device clipboard. These can sync independently of the site. UTC public comments become public records.
+
+## Footer counts
+
+The public footer displays cumulative events recorded since the counters were enabled. There is no historical backfill. The counters cannot establish how many people used the tool, how many distinct households participated or whether anyone sent email.
+
+- **First browser visits** counts accepted visit reports. A browser that can write site data sends a bodyless POST to `/api/counts` when it lacks a completed visit flag. The request omits credentials and referrer. After confirmation, every browser records the same `wa-power-visitor-v1=1` value locally. Later visits read the totals with GET. Web Locks coordinate tabs where supported.
+- **Addresses submitted** increments after `/api/lookup` validates the street, city and Washington ZIP. Repeat submissions, no matches and provider failures count. Suggestions, invalid forms and draft preparation do not. The counter receives no form fields.
+- Shared browsers can represent multiple people. New devices, separate site origins, cleared storage, private sessions, automated requests or retries after lost responses can increase the count. Blocked storage, disabled JavaScript and service failures can leave visits unrecorded. The totals reflect accepted writes only.
+
+The [schema](../db/schema.ts) permits a single row with a constant key and two integer totals. [Atomic increments](../db/counts.ts) create the row on first use. There are no per-visit records, identifiers, cookies, timestamps, IP addresses, address hashes or drafts in the counters. Ordinary provider logging policies still apply. If storage fails, the site keeps lookup and drafting available.
+
+For [local review](../README.md#preview-the-footer-counts), use Wrangler with the local migration. For an approved release, preserve the private hosting identity, enable the `DB` binding from the public manifest and include the [migration](../drizzle/0000_usage_totals.sql). Keep the same database across releases. Never copy local test counts to production.
 
 ## Draft handoff
 

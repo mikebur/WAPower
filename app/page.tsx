@@ -11,6 +11,7 @@ import {dayInWA,dockets,docketState,displayDay,urls,reviewDates,registerSources}
 import Facts,{Resource} from './facts'
 
 import StreetInput from './StreetInput'
+import UsageCounters from './UsageCounters'
 const icons=[FileText,Scale,Landmark,Building2,Construction]
 const key='wa-power-actions-v1'
 const ac=new Set(topics.map((_,i)=>String(i)))
@@ -129,7 +130,7 @@ function Instructions({matched,goTo}:{matched:boolean,goTo:(side:'form'|'plan')=
       </li>
       <li><h3>Review and send</h3>
         <p>Review your personal details and recipients first. Select <strong>Open in Email App</strong>. If the app fails to open or cuts off text, copy the address, subject and full body into a new message. Use the contact form for any office without email.</p>
-        <p>Select <strong>Mark as done</strong> to track your own progress. Uncheck to undo. Only these checkmarks are saved. Draft viewed and Email app requested reflect what you did on this page. The site cannot detect delivery.</p>
+        <p>Select <strong>Mark as done</strong> to track your own progress. Uncheck to undo. These checkmarks are saved in this browser. Draft viewed and Email app requested reflect what you did on this page. The site cannot detect delivery.</p>
       </li>
     </ol>
     <div className="guide-actions">
@@ -143,8 +144,12 @@ function PrivacyDetails({suggest,setSuggest}:{suggest:boolean,setSuggest:(value:
   return <div className="privacy-details" id="privacy">
     <p className="privacy-lead"><ShieldCheck size={21}/><span><strong>Your name and drafts stay in this browser.</strong> You can prepare a UTC comment without entering a street address.</span></p>
     <section><h3>What stays in your browser?</h3>
-      <p>The app writes your drafts here. It never uploads your name, reply details, outage story or edits to look up officials. It saves only the numbers of completed checklist items in this browser.</p>
+      <p>The app writes your drafts here. It never uploads your name, reply details, outage story or edits to look up officials. It saves the numbers of completed checklist items in this browser.</p>
     </section>
+    {!offlineReview&&<section><h3>How do the footer counts work?</h3>
+      <p>The site stores two totals. It counts first visits when a browser has no “counted” flag for this site. Every browser saves the same flag. Clearing site data, private browsing or switching devices can count you again. Shared browsers count once. Browsers that block storage may be missed.</p>
+      <p>Each complete address submitted through Find My Officials counts, even if you repeat a search or get no match. Typing and suggestions don’t count. The counters store no addresses, names, IP addresses or visitor IDs.</p>
+    </section>}
     <section><h3>{offlineReview?'How does this offline review work?':'What if I look up my address?'}</h3>
       {offlineReview?<p>This standalone file matches only the built-in public examples. No address leaves your device for lookup.</p>:<>
         <p>When you pause while typing a street address, the site’s server sends the partial street to the Washington Department of Revenue’s address locator for suggestions. Choosing a match fills the city and ZIP. You can edit both fields or type them yourself.</p>
@@ -254,6 +259,7 @@ export default function Home(){
     setP(value)
   }
   const [busy,setBusy]=useState(false)
+  const [submissions,setSubmissions]=useState(0)
   const [error,setError]=useState('')
   const [previousMatch,setMatch]=useState<Match|null>(null)
   const [matchedProfile,setProfile]=useState<Profile>(emptyProfile)
@@ -341,7 +347,7 @@ export default function Home(){
       setEdit(false);setEdits({});setIncludeEnergy(topics.map(()=>false))
       focusSection('form')
     }catch{setError('We couldn’t connect. Check your internet connection and try again.')}
-    finally{clearTimeout(timeout);setBusy(false)}
+    finally{clearTimeout(timeout);setBusy(false);setSubmissions(n=>n+1)}
   }
   const i=sheet??-1
   const recipients=contacts(i<0?0:i,match,now)
@@ -542,7 +548,10 @@ export default function Home(){
           <button className="factbar glass" onClick={()=>showFacts()}><Zap size={20}/><strong>Why this matters</strong><span>Reliability plans, bills, outage credits and sources</span><ChevronRight size={18}/></button>
         </section>
     </main>
-    <footer className="wrap glass"><span>WA Power Accountability Action Hub</span><span>Independent resident tool. Unaffiliated with PSE or any government agency.</span>{privacyLink('Privacy details')}</footer>
+    <footer className="wrap glass">
+      {!offlineReview&&<UsageCounters submissions={submissions}/>}
+      <div className="footer-info"><span>WA Power Accountability Action Hub</span><span>Independent resident tool. Unaffiliated with PSE or any government agency.</span>{privacyLink('Privacy details')}</div>
+    </footer>
     {share&&<ShareDialog info={share} close={()=>setShare(null)}/>}
     {instructions&&<Sheet name="Instructions" close={closeInstructions}>
       <Instructions matched={!!match} goTo={side=>{closeInstructions();focusSection(side)}}/>
