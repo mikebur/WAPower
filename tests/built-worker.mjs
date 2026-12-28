@@ -1,0 +1,96 @@
+// Run after the production build with "node tests/built-worker.mjs".
+import {readFileSync,existsSync} from 'node:fs'
+import {strict as assert} from 'node:assert'
+import site from '../dist/server/index.js'
+import next from '../data/districts.json' with {type:'json'}
+import serving from '../data/previous.json' with {type:'json'}
+const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date())
+const period=today<'2027-01-11'?'2025-26':'2027-28'
+const districts=period==='2025-26'?serving:next
+const active=[...districts[45],...districts[48]]
+
+const base='https://review.example'
+const submit=async(value)=>site.fetch(new Request(base+'/api/lookup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)}),{},{props:{},waitUntil(){}})
+const homepage=await site.fetch(new Request(base+'/'),{},{props:{},waitUntil(){}})
+assert.equal(homepage.status,200)
+const html=await homepage.text()
+assert.match(html,/WA Power Accountability Action Hub/)
+assert.match(html,/Find My Officials/)
+assert.match(html,/Your action plan/)
+assert.match(html.replace(/<[^>]+>/g,'').replace(/\s+/g,' '),/Prevent Outages\.\s*Hold Utilities Accountable\./i)
+assert.match(html,/High Contrast/)
+assert.match(html,/cascades\.webp|class="forest"/)
+assert.match(html,/href="#privacy"/)
+assert.match(html,/Washington address/)
+assert.doesNotMatch(html,/class="compare"|Shareholders fund rising storm payments|Flat \$50 for qualifying 120-hour outages/)
+assert.match(html,/Instructions/)
+assert.match(html,/5\s*(?:<!-- -->\s*)?(?:of|Actions)|of (?:<!-- -->)?5/i)
+assert.doesNotMatch(html,/Choose districts|Internet required|WA legislative district/i)
+assert.match(html,/role="combobox"/)
+assert.match(html,/Street address/)
+assert.doesNotMatch(html,/Select district/)
+for(const link of html.matchAll(/(?:href|src)="(\/(?:_next\/|favicon)[^"]*)"/g))assert.ok(existsSync('dist/client'+link[1]),link[1])
+console.log('Rendered homepage, styles and script references verified')
+const oldFetch=globalThis.fetch
+const expected=[
+  {street:'15670 NE 85th St',zip:'98052',coordinates:{x:-122.13140958844,y:47.678634408348},ld:48,council:6},
+  {street:'7040 208th Ave NE',zip:'98053',coordinates:{x:-122.062660606913,y:47.668609066466},ld:45,council:3}
+]
+let serviceCalls=0
+try{
+  globalThis.fetch=async(request)=>{
+    const u=new URL(request.url||request)
+    if(u.hostname==='geocoding.geo.census.gov'){
+      const s=expected.find(item=>u.searchParams.get('address')===item.street+', Redmond, WA '+item.zip)
+      assert.ok(s)
+      const geographies={Counties:[{NAME:'King County',STATE:'53'}],'2026 State Legislative Districts - Upper':[{SLDU:'0'+s.ld,BASENAME:String(s.ld)}],'2026 State Legislative Districts - Lower':[{SLDL:'0'+s.ld}]}
+      if(s.zip==='98052')geographies['Incorporated Places']=[{NAME:'Redmond city'}]
+      else geographies['Census Designated Places']=[{NAME:'Union Hill-Novelty Hill CDP'}]
+      return Response.json({result:{addressMatches:[{coordinates:s.coordinates,geographies,addressComponents:{state:'WA'}}]}})
+    }
+    if(u.hostname==='gismaps.kingcounty.gov'){
+      const s=expected.find(item=>item.coordinates.x+','+item.coordinates.y===u.searchParams.get('geometry'))
+      assert.ok(s)
+      return Response.json({features:[{attributes:{KCCDST:String(s.council)}}]})
+    }
+    if(u.hostname==='leg.wa.gov')return new Response(active.map((m,i)=>'<tr data-id="member-'+(i+1)+'" data-chamber="'+(m.chamber==='Senator'?'Senate':'House of Representatives')+'" data-district="'+m.district+'"></tr>').join(''))
+    if(u.hostname==='wslwebservices.leg.wa.gov'){
+      assert.equal(u.searchParams.get('biennium'),period)
+      serviceCalls++
+      return new Response('<ArrayOfMember>'+active.map((m,i)=>'<Member><Id>'+(i+1)+'</Id><Name>'+m.name+'</Name><Agency>'+(m.chamber==='Senator'?'Senate':'House')+'</Agency><Party>'+m.party+'</Party><District>'+m.district+'</District><Phone>'+m.phone+'</Phone><Email>'+m.email+'</Email><FirstName>'+m.name.split(' ')[0]+'</FirstName><LastName>'+m.last+'</LastName></Member>').join('')+'</ArrayOfMember>')
+    }
+    throw new Error('Unexpected request')
+  }
+  for (const row of expected){
+    const res=await submit({street:row.street,city:'Redmond',zip:row.zip})
+    assert.equal(res.status,200)
+    const body=await res.json()
+    assert.equal(body.city,row.ld===48?'Redmond':'')
+    assert.equal(body.ld,row.ld)
+    assert.equal(body.council,row.council)
+    assert.equal(body.legislators.length,3)
+    assert.equal(body.roster,period)
+    assert.equal(body.rosterStatus,'current')
+    console.log('Worker response with recorded geography values',row.zip,body.ld,body.council,body.legislators.map(l=>l.name))
+  }
+  assert.equal(serviceCalls,1)
+  globalThis.fetch=async()=>{throw new DOMException('Aborted','AbortError')}
+  assert.equal((await submit({street:expected[0].street,city:'Redmond',zip:'98052'})).status,503)
+  assert.equal((await submit({manual:true,city:'Bellingham',ld:40,county:'Whatcom'})).status,400)
+  assert.equal((await submit({})).status,400)
+  console.log('Worker cache, address-only lookup, timeout and invalid input verified')
+}finally{globalThis.fetch=oldFetch}
+if(process.argv[2]){
+  const preview=readFileSync(process.argv[2],'utf8')
+  assert.ok(preview.includes('data:image/webp;base64'))
+  assert.ok(preview.includes('Offline review'))
+  assert.ok(preview.includes('7040 208th Ave NE'))
+  assert.ok(!preview.includes('22845 NE Cedar'))
+  assert.ok(!/<script[^>]* src=/.test(preview))
+  const js=preview.match(/<script>([\s\S]+)<\/script>/)[1]
+  new Function(js)
+  assert.ok(!js.includes('window.location.origin'))
+  assert.ok(preview.includes("connect-src 'none'"))
+  assert.ok(preview.includes('href="#privacy"'))
+  console.log('Review HTML, embedded illustration, script syntax and offline mode verified')
+}

@@ -1,0 +1,231 @@
+{
+  "Redmond": {
+    "email": "council@redmond.gov",
+    "url": "https://www.redmond.gov/1304/Addressing-Council",
+    "source": "https://www.redmond.gov/m/directory/department?did=33"
+  },
+  "Bellevue": {
+    "email": "council@bellevuewa.gov",
+    "url": "https://bellevuewa.gov/city-government/city-council/council-meetings",
+    "source": "https://bellevuewa.gov/city-government/city-council/councilmembers"
+  },
+  "Kirkland": {
+    "email": "citycouncil@kirklandwa.gov",
+    "url": "https://www.kirklandwa.gov/Government/City-Council"
+  },
+  "Sammamish": {
+    "email": "citycouncil@sammamish.us",
+    "url": "https://www.sammamish.us/government/city-council/",
+    "source": "https://www.sammamish.us/media/wv3hxygf/sam_news_february2026-web.pdf#page=2"
+  },
+  "Issaquah": {
+    "email": "citycouncil@issaquahwa.gov",
+    "url": "https://www.issaquahwa.gov/3133/Public-Comment",
+    "source": "https://www.issaquahwa.gov/councilrules#page=18"
+  },
+  "Woodinville": {
+    "email": "citycouncil@ci.woodinville.wa.us",
+    "url": "https://www.woodinville.gov/276/City-Council",
+    "source": "https://www.lwvwa.org/who-represents-you",
+    "note": "The 2026 voters’ directory lists this address. For formal written comments, use the city’s form."
+  },
+  "Bothell": {
+    "email": "citycouncil@bothellwa.gov",
+    "url": "https://www.bothellwa.gov/261/City-Council"
+  },
+  "Duvall": {
+    "email": "cityclerk@duvallwa.gov",
+    "url": "https://www.duvallwa.gov/494/Submit-Public-Comment",
+    "source": "https://duvallwa.gov/166/City-Council",
+    "note": "The city clerk receives comments for the council."
+  },
+  "Carnation": {
+    "email": "clerk@carnationwa.gov",
+    "url": "https://storage.googleapis.com/proudcity/carnationwa/2025/12/2c0c8d0d-agenda-packet-01-06-26.pdf#page=1",
+    "note": "The city clerk receives council comments. See item 6 of the sample agenda (PDF)."
+  },
+  "Snoqualmie": {
+    "email": "councilmembers@snoqualmiewa.gov",
+    "url": "https://www.snoqualmiewa.gov/288/City-Council-Meetings",
+    "source": "https://www.snoqualmiewa.gov/526/City-Council"
+  },
+  "North Bend": {
+    "email": "council@northbendwa.gov",
+    "url": "https://www.northbendwa.gov/74/City-Council",
+    "note": "For a formal council meeting comment, follow the instructions on the agenda."
+  },
+  "Mercer Island": {
+    "email": "council@mercerisland.gov",
+    "url": "https://www.mercerisland.gov/221/City-Council",
+    "source": "https://www.mercerisland.gov/m/directory"
+  },
+  "Renton": {
+    "email": "council@rentonwa.gov",
+    "url": "https://www.rentonwa.gov/Government/City-Council/Public-meeting-rules",
+    "source": "https://www.rentonwa.gov/Government/City-Council"
+  },
+  "Kent": {
+    "email": "citycouncil@kentwa.gov",
+    "url": "https://www.kentwa.gov/government/kent-city-council"
+  },
+  "Auburn": {
+    "email": "publiccomment@auburnwa.gov",
+    "url": "https://www.auburnwa.gov/cms/One.aspx?pageId=12530926&portalId=11470638",
+    "note": "Use this inbox for council comments of up to 350 words."
+  },
+  "Federal Way": {
+    "email": "council@federalwaywa.gov",
+    "url": "https://www.federalwaywa.gov/page/public-comments"
+  },
+  "Shoreline": {
+    "email": "council@shorelinewa.gov",
+    "url": "https://www.shorelinewa.gov/government/council-meetings/public-comment",
+    "source": "https://www.shorelinewa.gov/government/elected-and-appointed-officials/shoreline-city-council/contact-the-city-council"
+  },
+  "Burien": {
+    "email": "council@burienwa.gov",
+    "url": "https://www.burienwa.gov/city_hall/city_council/city_council_meeting_access",
+    "source": "https://burienwa.civicweb.net/portal/members.aspx?id=10"
+  },
+  "Tukwila": {
+    "email": "citycouncil@tukwilawa.gov",
+    "url": "https://www.tukwilawa.gov/departments/city-council/contact-the-tukwila-city-council/",
+    "source": "https://www.tukwilawa.gov/departments/city-council/armen-papyan/"
+  },
+  "SeaTac": {
+    "email": "citycouncil@seatacwa.gov",
+    "url": "https://www.seatacwa.gov/Council-and-departments/City-Council/Participating-in-Council-meetings",
+    "source": "https://www.seatacwa.gov/Council-and-departments/City-Council/Councilmembers/Caitlin-Konya"
+  },
+  "Des Moines": {
+    "email": "citycouncil@desmoineswa.gov",
+    "url": "https://www.desmoineswa.gov/462/Watch-Council-Meetings-Live",
+    "source": "https://mrsc.org/getmedia/cb27744b-a711-4404-9969-7ba3282a89dc/d44councilRules.pdf#page=26"
+  },
+  "Covington": {
+    "email": "citycouncil@covingtonwa.gov",
+    "url": "https://www.covingtonwa.gov/city_government/city_council.php"
+  },
+  "Maple Valley": {
+    "email": "council@maplevalleywa.gov",
+    "url": "https://www.maplevalleywa.gov/government/city_council/council.php",
+    "source": "https://www.lwvwa.org/who-represents-you",
+    "note": "The 2026 voters’ directory lists this address. For formal comments, check the meeting agenda."
+  },
+  "Olympia": {
+    "email": "citycouncil@ci.olympia.wa.us",
+    "url": "https://www.olympiawa.gov/government/city_council___mayor/index.php"
+  },
+  "Lacey": {
+    "email": "council@cityoflacey.org",
+    "url": "https://cityoflacey.org/government/lacey-city-council/"
+  },
+  "Tumwater": {
+    "email": "council@ci.tumwater.wa.us",
+    "url": "https://www.ci.tumwater.wa.us/government/city-council-meetings/attending-a-city-council-meeting",
+    "source": "https://www.ci.tumwater.wa.us/government/council-rules-procedures"
+  },
+  "Bellingham": {
+    "email": "ccmail@cob.org",
+    "url": "https://cob.org/gov/council/public-hearings-and-public-comment-periods",
+    "source": "https://cob.org/gov/council"
+  },
+  "Bremerton": {
+    "email": "city.council@bremertonwa.gov",
+    "url": "https://www.bremertonwa.gov/155/City-Council"
+  },
+  "Bainbridge Island": {
+    "email": "council@bainbridgewa.gov",
+    "url": "https://www.bainbridgewa.gov/218/Council-Outreach",
+    "source": "https://bainbridgewa.gov/m/directory/department?did=14"
+  },
+  "Puyallup": {
+    "email": "info@puyallupwa.gov",
+    "url": "https://puyallupwa.gov/827/Agendas-Minutes-and-Videos",
+    "note": "The city forwards written comments to the council."
+  },
+  "Sumner": {
+    "email": "aelfers@sumnerwa.gov,mevers@sumnerwa.gov,mhochstatter@sumnerwa.gov,misaacs@sumnerwa.gov,mkenna@sumnerwa.gov,mmalcolm@sumnerwa.gov,nwilsey@sumnerwa.gov",
+    "url": "https://sumnerwa.gov/council/",
+    "note": "The city lists individual addresses for all seven councilmembers."
+  },
+  "Mount Vernon": {
+    "email": "council@mountvernonwa.gov",
+    "url": "https://mountvernonwa.gov/98/City-Council"
+  },
+  "Oak Harbor": {
+    "email": "council@oakharbor.org",
+    "url": "https://oakharbor.gov/467/Public-Comment-Form-for-Council-Advisory",
+    "note": "Use the city’s public comment form for the meeting record."
+  },
+  "Lynden": {
+    "email": "citycouncil@lyndenwa.org",
+    "url": "https://www.lyndenwa.org/202/City-Council"
+  },
+  "Port Orchard": {
+    "email": "councilmembers@portorchardwa.gov",
+    "url": "https://www.portorchardwa.gov/m/directory"
+  },
+  "Poulsbo": {
+    "email": "councilmembers@cityofpoulsbo.com",
+    "url": "https://poulsbo.gov/meet-the-council/"
+  },
+  "Ferndale": {
+    "email": "CityCouncil@cityofferndale.org",
+    "url": "https://www.cityofferndale.org/171/City-Council",
+    "note": "This address also reaches the mayor and city clerk."
+  },
+  "Sedro-Woolley": {
+    "email": "CityCouncil@Sedro-Woolley.gov",
+    "url": "https://www.sedro-woolley.gov/governing_bodies/city_council/index.php"
+  },
+  "Burlington": {
+    "email": "administration@burlingtonwa.gov",
+    "url": "https://burlingtonwa.gov/AgendaCenter/ViewFile/Minutes/_10082026-983#page=1",
+    "note": "Comments go through the city administrator. Ask for distribution to the council."
+  },
+  "Everett": {
+    "email": "council@everettwa.gov",
+    "url": "https://www.everettwa.gov/council"
+  },
+  "Ellensburg": {
+    "email": "citycouncil@ci.ellensburg.wa.us",
+    "url": "https://www.ellensburgwa.gov/m/directory/department?did=3"
+  },
+  "Coupeville": {
+    "email": "JHenderson@townofcoupeville.org,RWalti@townofcoupeville.org,JBright@townofcoupeville.org,EHenrich@townofcoupeville.org,KAllred@townofcoupeville.org",
+    "url": "https://townofcoupeville.org/government/town-council/",
+    "note": "The town lists separate addresses for all five councilmembers."
+  },
+  "Chehalis": {
+    "email": "tketchum@ci.chehalis.wa.us,jsix@ci.chehalis.wa.us,mbarton@ci.chehalis.wa.us,jkyes@ci.chehalis.wa.us,kmcdougall@ci.chehalis.wa.us,kcarns@ci.chehalis.wa.us,rspahr@ci.chehalis.wa.us",
+    "url": "https://www.ci.chehalis.wa.us/citycouncil/page/your-city-council",
+    "note": "The city lists separate addresses for all seven councilmembers."
+  },
+  "Cle Elum": {
+    "email": "cityclerk@cleelum.gov",
+    "url": "https://cleelum.gov/city-council/",
+    "note": "This goes to the city clerk. Ask staff to forward your message to the council.",
+    "source": "https://cleelum.gov/wp-content/uploads/2023/07/06-16_Clean-Council-Commissions-Operating-Policies-Procedures-Manual-Handbook.pdf#page=31"
+  },
+  "Centralia": {
+    "email": "kmcconnell@cityofcentralia.com",
+    "url": "https://www.cityofcentralia.com/161/City-Clerk",
+    "note": "This goes to the city clerk. Ask staff to forward your message to the council."
+  },
+  "Morton": {
+    "email": "cclerk@visitmorton.com",
+    "url": "https://visitmorton.com/city-hall/",
+    "note": "This goes to the city clerk. Ask staff to forward your message to the council."
+  },
+  "South Cle Elum": {
+    "email": "townhall@southcleelum.org",
+    "url": "https://southcleelum.org/",
+    "note": "This goes to the town hall. Ask staff to forward your message to the council."
+  },
+  "Index": {
+    "email": "townhall@cityofindex.org",
+    "url": "https://apps.ecology.wa.gov/separ/Main/SEPA/Record.aspx?SEPANumber=202600588",
+    "note": "This goes to the town hall. Ask staff to forward your message to the council."
+  }
+}

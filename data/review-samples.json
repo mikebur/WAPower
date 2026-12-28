@@ -1,0 +1,91 @@
+[
+  {
+    "county": "Island",
+    "city": "Coupeville",
+    "street": "400 N Main St",
+    "zip": "98239",
+    "ld": 10,
+    "council": null
+  },
+  {
+    "county": "King",
+    "city": "Redmond",
+    "street": "15670 NE 85th St",
+    "zip": "98052",
+    "ld": 48,
+    "council": 6
+  },
+  {
+    "county": "King",
+    "city": "Redmond",
+    "street": "7040 208th Ave NE",
+    "zip": "98053",
+    "ld": 45,
+    "council": 3,
+    "area": "Union Hill"
+  },
+  {
+    "county": "Kitsap",
+    "city": "Bremerton",
+    "street": "345 6th St",
+    "zip": "98337",
+    "ld": 26,
+    "council": null
+  },
+  {
+    "county": "Kittitas",
+    "city": "Cle Elum",
+    "street": "119 W 1st St",
+    "zip": "98922",
+    "ld": 13,
+    "council": null
+  },
+  {
+    "county": "Lewis",
+    "city": "Chehalis",
+    "street": "350 N Market Blvd",
+    "zip": "98532",
+    "ld": 20,
+    "council": null
+  },
+  {
+    "county": "Pierce",
+    "city": "Puyallup",
+    "street": "333 S Meridian",
+    "zip": "98371",
+    "ld": 25,
+    "council": null
+  },
+  {
+    "county": "Skagit",
+    "city": "Mount Vernon",
+    "street": "208 W Kincaid St",
+    "zip": "98273",
+    "ld": 10,
+    "council": null
+  },
+  {
+    "county": "Snohomish",
+    "city": "Everett",
+    "street": "2930 Wetmore Ave",
+    "zip": "98201",
+    "ld": 38,
+    "council": null
+  },
+  {
+    "county": "Thurston",
+    "city": "Olympia",
+    "street": "601 4th Ave E",
+    "zip": "98501",
+    "ld": 22,
+    "council": null
+  },
+  {
+    "county": "Whatcom",
+    "city": "Bellingham",
+    "street": "210 Lottie St",
+    "zip": "98225",
+    "ld": 42,
+    "council": null
+  }
+]

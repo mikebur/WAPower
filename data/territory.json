@@ -1,0 +1,201 @@
+{
+  "counties": {
+    "Island": {
+      "service": "electric",
+      "places": {
+        "Coupeville": "https://www.townofcoupeville.org",
+        "Langley": "https://www.langleywa.org",
+        "Oak Harbor": "https://oakharbor.gov"
+      }
+    },
+    "King": {
+      "service": "both",
+      "places": {
+        "Algona": "https://www.algonawa.gov",
+        "Auburn": "https://www.auburnwa.gov",
+        "Beaux Arts Village": "https://www.beauxarts-wa.gov",
+        "Bellevue": "https://bellevuewa.gov",
+        "Black Diamond": "https://www.blackdiamondwa.gov",
+        "Bothell": "https://www.bothellwa.gov",
+        "Burien": "https://www.burienwa.gov",
+        "Carnation": "https://www.carnationwa.gov",
+        "Clyde Hill": "https://www.clydehill.org",
+        "Covington": "https://www.covingtonwa.gov",
+        "Des Moines": "https://www.desmoineswa.gov",
+        "Duvall": "https://duvallwa.gov",
+        "Enumclaw": "https://cityofenumclaw.net",
+        "Federal Way": "https://www.federalwaywa.gov",
+        "Hunts Point": "https://www.huntspoint-wa.gov",
+        "Issaquah": "https://www.issaquahwa.gov",
+        "Kenmore": "https://www.kenmorewa.gov",
+        "Kent": "https://www.kentwa.gov",
+        "Kirkland": "https://www.kirklandwa.gov",
+        "Lake Forest Park": "https://www.cityoflfp.gov",
+        "Maple Valley": "https://www.maplevalleywa.gov",
+        "Medina": "https://www.medina-wa.gov/",
+        "Mercer Island": "https://www.mercerisland.gov/",
+        "Milton": "https://www.miltonwa.gov",
+        "Newcastle": "https://www.newcastlewa.gov",
+        "Normandy Park": "https://normandyparkwa.gov/",
+        "North Bend": "https://www.northbendwa.gov/directory.aspx",
+        "Pacific": "https://www.pacificwa.gov/",
+        "Redmond": "https://www.redmond.gov/",
+        "Renton": "https://www.rentonwa.gov/city_hall/city_directory",
+        "Sammamish": "https://www.sammamish.us/",
+        "SeaTac": "https://www.seatacwa.gov/government/contact-us",
+        "Seattle": "https://www.seattle.gov/",
+        "Shoreline": "https://www.shorelinewa.gov/",
+        "Skykomish": "https://www.skykomishwa.gov",
+        "Snoqualmie": "https://snoqualmiewa.gov",
+        "Tukwila": "https://www.tukwilawa.gov/",
+        "Woodinville": "https://www.ci.woodinville.wa.us",
+        "Yarrow Point": "https://www.yarrowpointwa.gov"
+      }
+    },
+    "Kitsap": {
+      "service": "electric",
+      "places": {
+        "Bainbridge Island": "https://www.bainbridgewa.gov",
+        "Bremerton": "https://www.bremertonwa.gov",
+        "Port Orchard": "https://portorchardwa.gov/",
+        "Poulsbo": "https://cityofpoulsbo.com"
+      }
+    },
+    "Kittitas": {
+      "service": "both",
+      "places": {
+        "Cle Elum": "https://cleelum.gov",
+        "Ellensburg": "https://ci.ellensburg.wa.us",
+        "Kittitas": "https://www.cityofkittitas.com",
+        "Roslyn": "https://www.ci.roslyn.wa.us/",
+        "South Cle Elum": "https://southcleelum.org/"
+      }
+    },
+    "Lewis": {
+      "service": "gas",
+      "places": {
+        "Centralia": "https://www.cityofcentralia.com",
+        "Chehalis": "https://www.ci.chehalis.wa.us",
+        "Morton": "https://visitmorton.com/city-hall/",
+        "Mossyrock": "https://www.cityofmossyrock.com/",
+        "Napavine": "https://www.cityofnapavine.com/",
+        "Pe Ell": "https://townofpeell.com",
+        "Toledo": "https://www.toledowa.us/",
+        "Vader": "https://www.vaderwa.org/",
+        "Winlock": "https://www.cityofwinlock.com"
+      }
+    },
+    "Pierce": {
+      "service": "both",
+      "places": {
+        "Auburn": "https://www.auburnwa.gov",
+        "Bonney Lake": "https://www.bonneylake.gov",
+        "Buckley": "https://www.cityofbuckley.com",
+        "Carbonado": "https://www.carbonado.org",
+        "DuPont": "https://www.dupontwa.gov",
+        "Eatonville": "https://www.eatonville-wa.gov",
+        "Edgewood": "https://cityofedgewood.org",
+        "Fife": "https://www.fifewa.gov",
+        "Fircrest": "https://www.cityoffircrest.net",
+        "Gig Harbor": "https://gigharborwa.gov",
+        "Lakewood": "https://www.cityoflakewood.us",
+        "Milton": "https://www.miltonwa.gov",
+        "Orting": "https://www.cityoforting.org/",
+        "Pacific": "https://www.pacificwa.gov/",
+        "Puyallup": "https://www.puyallupwa.gov",
+        "Roy": "https://cityofroywa.us/",
+        "Ruston": "https://www.rustonwa.org/",
+        "South Prairie": "https://www.townofsp.com",
+        "Steilacoom": "https://www.townofsteilacoom.org",
+        "Sumner": "https://sumnerwa.gov",
+        "Tacoma": "https://tacoma.gov",
+        "University Place": "https://www.cityofup.com/",
+        "Wilkeson": "https://www.townofwilkeson.com"
+      }
+    },
+    "Skagit": {
+      "service": "electric",
+      "places": {
+        "Anacortes": "https://www.anacorteswa.gov/818/Councilmembers",
+        "Burlington": "https://www.burlingtonwa.gov",
+        "Concrete": "https://www.townofconcrete.com",
+        "Hamilton": "https://www.townofhamiltonwa.com",
+        "La Conner": "https://www.townoflaconner.org",
+        "Lyman": "https://www.townoflyman.com",
+        "Mount Vernon": "https://www.mountvernonwa.gov",
+        "Sedro-Woolley": "https://www.sedro-woolley.gov"
+      }
+    },
+    "Snohomish": {
+      "service": "gas",
+      "places": {
+        "Arlington": "https://www.arlingtonwa.gov",
+        "Bothell": "https://www.bothellwa.gov",
+        "Brier": "https://www.ci.brier.wa.us",
+        "Darrington": "https://townofdarrington.com",
+        "Edmonds": "https://www.edmondswa.gov",
+        "Everett": "https://everettwa.gov",
+        "Gold Bar": "https://www.cityofgoldbar.us",
+        "Granite Falls": "https://ci.granite-falls.wa.us",
+        "Index": "https://apps.ecology.wa.gov/separ/Main/SEPA/Record.aspx?SEPANumber=202600588",
+        "Lake Stevens": "https://www.lakestevenswa.gov",
+        "Lynnwood": "https://www.lynnwoodwa.gov",
+        "Marysville": "https://www.marysvillewa.gov",
+        "Mill Creek": "https://millcreekwa.gov",
+        "Monroe": "https://monroewa.gov",
+        "Mountlake Terrace": "https://cityofmlt.com",
+        "Mukilteo": "https://mukilteowa.gov",
+        "Snohomish": "https://www.snohomishwa.gov",
+        "Stanwood": "https://stanwoodwa.org",
+        "Sultan": "https://sultanwa.gov",
+        "Woodway": "https://www.townofwoodway.com"
+      }
+    },
+    "Thurston": {
+      "service": "both",
+      "places": {
+        "Bucoda": "https://www.bucoda.us",
+        "Lacey": "https://cityoflacey.org",
+        "Olympia": "https://www.olympiawa.gov",
+        "Rainier": "https://www.cityofrainierwa.org/",
+        "Tenino": "https://cityoftenino.us",
+        "Tumwater": "https://www.ci.tumwater.wa.us/",
+        "Yelm": "https://www.yelmwa.gov"
+      }
+    },
+    "Whatcom": {
+      "service": "electric",
+      "places": {
+        "Bellingham": "https://www.cob.org",
+        "Blaine": "https://www.ci.blaine.wa.us",
+        "Everson": "https://www.ci.everson.wa.us",
+        "Ferndale": "https://www.cityofferndale.org",
+        "Lynden": "https://www.lyndenwa.org",
+        "Nooksack": "https://www.cityofnooksack.com/",
+        "Sumas": "https://www.cityofsumas.com"
+      }
+    }
+  },
+  "towns": [
+    "Beaux Arts Village",
+    "Bucoda",
+    "Carbonado",
+    "Concrete",
+    "Coupeville",
+    "Darrington",
+    "Eatonville",
+    "Hamilton",
+    "Hunts Point",
+    "Index",
+    "La Conner",
+    "Lyman",
+    "Pe Ell",
+    "Skykomish",
+    "South Cle Elum",
+    "South Prairie",
+    "Steilacoom",
+    "Wilkeson",
+    "Woodway",
+    "Yarrow Point"
+  ]
+}

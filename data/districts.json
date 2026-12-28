@@ -1,0 +1,1570 @@
+{
+  "1": [
+    {
+      "name": "Derek Stanford",
+      "last": "Stanford",
+      "party": "D",
+      "phone": "360-786-7600",
+      "district": 1,
+      "chamber": "Senator",
+      "email": "derek.stanford@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/1/0"
+    },
+    {
+      "name": "Davina Duerr",
+      "last": "Duerr",
+      "party": "D",
+      "phone": "360-786-7928",
+      "district": 1,
+      "chamber": "Representative",
+      "email": "davina.duerr@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/1/1"
+    },
+    {
+      "name": "Shelley Kloba",
+      "last": "Kloba",
+      "party": "D",
+      "phone": "360-786-7900",
+      "district": 1,
+      "chamber": "Representative",
+      "email": "shelley.kloba@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/1/2"
+    }
+  ],
+  "2": [
+    {
+      "name": "Jim McCune",
+      "last": "McCune",
+      "party": "R",
+      "phone": "360-786-7602",
+      "district": 2,
+      "chamber": "Senator",
+      "email": "jim.mccune@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/2/0"
+    },
+    {
+      "name": "Andrew Barkis",
+      "last": "Barkis",
+      "party": "R",
+      "phone": "360-786-7824",
+      "district": 2,
+      "chamber": "Representative",
+      "email": "andrew.barkis@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/2/1"
+    },
+    {
+      "name": "Matt Marshall",
+      "last": "Marshall",
+      "party": "R",
+      "phone": "360-786-7912",
+      "district": 2,
+      "chamber": "Representative",
+      "email": "matt.marshall@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/2/2"
+    }
+  ],
+  "3": [
+    {
+      "name": "Marcus Riccelli",
+      "last": "Riccelli",
+      "party": "D",
+      "phone": "360-786-7604",
+      "district": 3,
+      "chamber": "Senator",
+      "email": "marcus.riccelli@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/3/0"
+    },
+    {
+      "name": "Natasha Hill",
+      "last": "Hill",
+      "party": "D",
+      "phone": "360-786-7888",
+      "district": 3,
+      "chamber": "Representative",
+      "email": "natasha.hill@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/3/1"
+    },
+    {
+      "name": "Luc Jasmin",
+      "last": "Jasmin",
+      "party": "D",
+      "phone": "",
+      "district": 3,
+      "chamber": "Representative",
+      "email": "luc.jasmin@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    }
+  ],
+  "4": [
+    {
+      "name": "Leonard Christian",
+      "last": "Christian",
+      "party": "R",
+      "phone": "360-786-7606",
+      "district": 4,
+      "chamber": "Senator",
+      "email": "leonard.christian@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/4/0"
+    },
+    {
+      "name": "Hillary Pham",
+      "last": "Pham",
+      "party": "R",
+      "phone": "",
+      "district": 4,
+      "chamber": "Representative",
+      "email": "pham_hi@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Rob Chase",
+      "last": "Chase",
+      "party": "R",
+      "phone": "360-786-7984",
+      "district": 4,
+      "chamber": "Representative",
+      "email": "rob.chase@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/4/2"
+    }
+  ],
+  "5": [
+    {
+      "name": "Victoria Hunt",
+      "last": "Hunt",
+      "party": "D",
+      "phone": "360-786-7608",
+      "district": 5,
+      "chamber": "Senator",
+      "email": "victoria.hunt@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/5/0"
+    },
+    {
+      "name": "Zach Hall",
+      "last": "Hall",
+      "party": "D",
+      "phone": "360-786-7852",
+      "district": 5,
+      "chamber": "Representative",
+      "email": "zach.hall@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/5/1"
+    },
+    {
+      "name": "Lisa Callan",
+      "last": "Callan",
+      "party": "D",
+      "phone": "360-786-7876",
+      "district": 5,
+      "chamber": "Representative",
+      "email": "lisa.callan@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/5/2"
+    }
+  ],
+  "6": [
+    {
+      "name": "Jeff Holy",
+      "last": "Holy",
+      "party": "R",
+      "phone": "360-786-7610",
+      "district": 6,
+      "chamber": "Senator",
+      "email": "jeff.holy@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/6/0"
+    },
+    {
+      "name": "Jonathan Bingle",
+      "last": "Bingle",
+      "party": "R",
+      "phone": "",
+      "district": 6,
+      "chamber": "Representative",
+      "email": "jonathan.bingle@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Alan Nolan",
+      "last": "Nolan",
+      "party": "R",
+      "phone": "",
+      "district": 6,
+      "chamber": "Representative",
+      "email": "alan.nolan@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    }
+  ],
+  "7": [
+    {
+      "name": "Shelly Short",
+      "last": "Short",
+      "party": "R",
+      "phone": "360-786-7612",
+      "district": 7,
+      "chamber": "Senator",
+      "email": "shelly.short@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/7/0"
+    },
+    {
+      "name": "Andrew Engell",
+      "last": "Engell",
+      "party": "R",
+      "phone": "360-786-7908",
+      "district": 7,
+      "chamber": "Representative",
+      "email": "andrew.engell@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/7/1"
+    },
+    {
+      "name": "Hunter Abell",
+      "last": "Abell",
+      "party": "R",
+      "phone": "360-786-7988",
+      "district": 7,
+      "chamber": "Representative",
+      "email": "hunter.abell@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/7/2"
+    }
+  ],
+  "8": [
+    {
+      "name": "Nikki Torres",
+      "last": "Torres",
+      "party": "R",
+      "phone": "360-786-7614",
+      "district": 8,
+      "chamber": "Senator",
+      "email": "nikki.torres@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Stephanie Barnard",
+      "last": "Barnard",
+      "party": "R",
+      "phone": "360-786-7986",
+      "district": 8,
+      "chamber": "Representative",
+      "email": "stephanie.barnard@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/8/1"
+    },
+    {
+      "name": "April Connors",
+      "last": "Connors",
+      "party": "R",
+      "phone": "360-786-7882",
+      "district": 8,
+      "chamber": "Representative",
+      "email": "april.connors@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/8/2"
+    }
+  ],
+  "9": [
+    {
+      "name": "Mark Schoesler",
+      "last": "Schoesler",
+      "party": "R",
+      "phone": "360-786-7620",
+      "district": 9,
+      "chamber": "Senator",
+      "email": "mark.schoesler@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/9/0"
+    },
+    {
+      "name": "Mary Dye",
+      "last": "Dye",
+      "party": "R",
+      "phone": "360-786-7942",
+      "district": 9,
+      "chamber": "Representative",
+      "email": "mary.dye@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/9/1"
+    },
+    {
+      "name": "Joe Schmick",
+      "last": "Schmick",
+      "party": "R",
+      "phone": "360-786-7844",
+      "district": 9,
+      "chamber": "Representative",
+      "email": "joe.schmick@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/9/2"
+    }
+  ],
+  "10": [
+    {
+      "name": "Ron Muzzall",
+      "last": "Muzzall",
+      "party": "R",
+      "phone": "360-786-7618",
+      "district": 10,
+      "chamber": "Senator",
+      "email": "ron.muzzall@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/10/0"
+    },
+    {
+      "name": "Clyde Shavers",
+      "last": "Shavers",
+      "party": "D",
+      "phone": "360-786-7884",
+      "district": 10,
+      "chamber": "Representative",
+      "email": "clyde.shavers@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/10/1"
+    },
+    {
+      "name": "Dave Paul",
+      "last": "Paul",
+      "party": "D",
+      "phone": "360-786-7914",
+      "district": 10,
+      "chamber": "Representative",
+      "email": "dave.paul@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/10/2"
+    }
+  ],
+  "11": [
+    {
+      "name": "Bob Hasegawa",
+      "last": "Hasegawa",
+      "party": "D",
+      "phone": "360-786-7616",
+      "district": 11,
+      "chamber": "Senator",
+      "email": "bob.hasegawa@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/11/0"
+    },
+    {
+      "name": "David Hackney",
+      "last": "Hackney",
+      "party": "D",
+      "phone": "360-786-7956",
+      "district": 11,
+      "chamber": "Representative",
+      "email": "david.hackney@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/11/1"
+    },
+    {
+      "name": "Steve Bergquist",
+      "last": "Bergquist",
+      "party": "D",
+      "phone": "360-786-7862",
+      "district": 11,
+      "chamber": "Representative",
+      "email": "steve.bergquist@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/11/2"
+    }
+  ],
+  "12": [
+    {
+      "name": "Keith Goehner",
+      "last": "Goehner",
+      "party": "R",
+      "phone": "360-786-7622",
+      "district": 12,
+      "chamber": "Senator",
+      "email": "keith.goehner@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/12/0"
+    },
+    {
+      "name": "Stacy Willoughby",
+      "last": "Willoughby",
+      "party": "D",
+      "phone": "",
+      "district": 12,
+      "chamber": "Representative",
+      "email": "stacy.willoughby@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Mike Steele",
+      "last": "Steele",
+      "party": "R",
+      "phone": "360-786-7832",
+      "district": 12,
+      "chamber": "Representative",
+      "email": "mike.steele@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/12/2"
+    }
+  ],
+  "13": [
+    {
+      "name": "Alex Ybarra",
+      "last": "Ybarra",
+      "party": "R",
+      "phone": "360-786-7624",
+      "district": 13,
+      "chamber": "Senator",
+      "email": "alex.ybarra@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Tom Dent",
+      "last": "Dent",
+      "party": "R",
+      "phone": "360-786-7932",
+      "district": 13,
+      "chamber": "Representative",
+      "email": "tom.dent@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/13/1"
+    },
+    {
+      "name": "Joshua Thompson",
+      "last": "Thompson",
+      "party": "R",
+      "phone": "",
+      "district": 13,
+      "chamber": "Representative",
+      "email": "joshua.thompson@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    }
+  ],
+  "14": [
+    {
+      "name": "Curtis King",
+      "last": "King",
+      "party": "R",
+      "phone": "360-786-7626",
+      "district": 14,
+      "chamber": "Senator",
+      "email": "curtis.king@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/14/0"
+    },
+    {
+      "name": "Chelsea Dimas",
+      "last": "Dimas",
+      "party": "D",
+      "phone": "",
+      "district": 14,
+      "chamber": "Representative",
+      "email": "dimas_ch@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Ezequiel Morfin",
+      "last": "Morfin",
+      "party": "D",
+      "phone": "",
+      "district": 14,
+      "chamber": "Representative",
+      "email": "ezequiel.morfin@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    }
+  ],
+  "15": [
+    {
+      "name": "Jeremie Dufault",
+      "last": "Dufault",
+      "party": "R",
+      "phone": "360-786-7874",
+      "district": 15,
+      "chamber": "Senator",
+      "email": "dufault_je@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Chris Corry",
+      "last": "Corry",
+      "party": "R",
+      "phone": "360-786-7810",
+      "district": 15,
+      "chamber": "Representative",
+      "email": "chris.corry@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/15/1"
+    },
+    {
+      "name": "Reedy Berg",
+      "last": "Berg",
+      "party": "R",
+      "phone": "",
+      "district": 15,
+      "chamber": "Representative",
+      "email": "reedy.berg@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    }
+  ],
+  "16": [
+    {
+      "name": "Perry Dozier",
+      "last": "Dozier",
+      "party": "R",
+      "phone": "360-786-7630",
+      "district": 16,
+      "chamber": "Senator",
+      "email": "perry.dozier@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/16/0"
+    },
+    {
+      "name": "Mark Klicker",
+      "last": "Klicker",
+      "party": "R",
+      "phone": "360-786-7836",
+      "district": 16,
+      "chamber": "Representative",
+      "email": "mark.klicker@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/16/1"
+    },
+    {
+      "name": "Colin Hastings",
+      "last": "Hastings",
+      "party": "R",
+      "phone": "360-786-7828",
+      "district": 16,
+      "chamber": "Representative",
+      "email": "colin.hastings@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/16/2"
+    }
+  ],
+  "17": [
+    {
+      "name": "Paul Harris",
+      "last": "Harris",
+      "party": "R",
+      "phone": "360-786-7632",
+      "district": 17,
+      "chamber": "Senator",
+      "email": "paul.harris@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/17/0"
+    },
+    {
+      "name": "Ben Christly",
+      "last": "Christly",
+      "party": "D",
+      "phone": "",
+      "district": 17,
+      "chamber": "Representative",
+      "email": "ben.christly@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Diana Perez",
+      "last": "Perez",
+      "party": "D",
+      "phone": "",
+      "district": 17,
+      "chamber": "Representative",
+      "email": "diana.perez@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    }
+  ],
+  "18": [
+    {
+      "name": "Adrian Cortes",
+      "last": "Cortes",
+      "party": "D",
+      "phone": "360-786-7634",
+      "district": 18,
+      "chamber": "Senator",
+      "email": "adrian.cortes@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/18/0"
+    },
+    {
+      "name": "Randi Knott",
+      "last": "Knott",
+      "party": "D",
+      "phone": "",
+      "district": 18,
+      "chamber": "Representative",
+      "email": "randi.knott@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Deken Letinich",
+      "last": "Letinich",
+      "party": "D",
+      "phone": "",
+      "district": 18,
+      "chamber": "Representative",
+      "email": "deken.letinich@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    }
+  ],
+  "19": [
+    {
+      "name": "Jeff Wilson",
+      "last": "Wilson",
+      "party": "R",
+      "phone": "360-786-7636",
+      "district": 19,
+      "chamber": "Senator",
+      "email": "jeff.wilson@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/19/0"
+    },
+    {
+      "name": "Jim Walsh",
+      "last": "Walsh",
+      "party": "R",
+      "phone": "360-786-7806",
+      "district": 19,
+      "chamber": "Representative",
+      "email": "jim.walsh@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/19/1"
+    },
+    {
+      "name": "Joel McEntire",
+      "last": "McEntire",
+      "party": "R",
+      "phone": "360-786-7870",
+      "district": 19,
+      "chamber": "Representative",
+      "email": "joel.mcentire@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/19/2"
+    }
+  ],
+  "20": [
+    {
+      "name": "John Braun",
+      "last": "Braun",
+      "party": "R",
+      "phone": "360-786-7638",
+      "district": 20,
+      "chamber": "Senator",
+      "email": "john.braun@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/20/0"
+    },
+    {
+      "name": "Peter Abbarno",
+      "last": "Abbarno",
+      "party": "R",
+      "phone": "360-786-7896",
+      "district": 20,
+      "chamber": "Representative",
+      "email": "peter.abbarno@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/20/1"
+    },
+    {
+      "name": "Ed Orcutt",
+      "last": "Orcutt",
+      "party": "R",
+      "phone": "360-786-7990",
+      "district": 20,
+      "chamber": "Representative",
+      "email": "ed.orcutt@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/20/2"
+    }
+  ],
+  "21": [
+    {
+      "name": "Marko Liias",
+      "last": "Liias",
+      "party": "D",
+      "phone": "360-786-7640",
+      "district": 21,
+      "chamber": "Senator",
+      "email": "marko.liias@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/21/0"
+    },
+    {
+      "name": "Strom Peterson",
+      "last": "Peterson",
+      "party": "D",
+      "phone": "360-786-7950",
+      "district": 21,
+      "chamber": "Representative",
+      "email": "strom.peterson@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/21/1"
+    },
+    {
+      "name": "Lillian Ortiz-Self",
+      "last": "Ortiz-Self",
+      "party": "D",
+      "phone": "360-786-7972",
+      "district": 21,
+      "chamber": "Representative",
+      "email": "lillian.ortiz-self@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/21/2"
+    }
+  ],
+  "22": [
+    {
+      "name": "Jessica Bateman",
+      "last": "Bateman",
+      "party": "D",
+      "phone": "360-786-7642",
+      "district": 22,
+      "chamber": "Senator",
+      "email": "jessica.bateman@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/22/0"
+    },
+    {
+      "name": "Beth Doglio",
+      "last": "Doglio",
+      "party": "D",
+      "phone": "360-786-7940",
+      "district": 22,
+      "chamber": "Representative",
+      "email": "beth.doglio@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/22/1"
+    },
+    {
+      "name": "Lisa Parshley",
+      "last": "Parshley",
+      "party": "D",
+      "phone": "360-786-7992",
+      "district": 22,
+      "chamber": "Representative",
+      "email": "lisa.parshley@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/22/2"
+    }
+  ],
+  "23": [
+    {
+      "name": "Drew Hansen",
+      "last": "Hansen",
+      "party": "D",
+      "phone": "360-786-7644",
+      "district": 23,
+      "chamber": "Senator",
+      "email": "drew.hansen@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/23/0"
+    },
+    {
+      "name": "Tarra Simmons",
+      "last": "Simmons",
+      "party": "D",
+      "phone": "360-786-7934",
+      "district": 23,
+      "chamber": "Representative",
+      "email": "tarra.simmons@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/23/1"
+    },
+    {
+      "name": "Greg Nance",
+      "last": "Nance",
+      "party": "D",
+      "phone": "360-786-7842",
+      "district": 23,
+      "chamber": "Representative",
+      "email": "greg.nance@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/23/2"
+    }
+  ],
+  "24": [
+    {
+      "name": "Mike Chapman",
+      "last": "Chapman",
+      "party": "D",
+      "phone": "360-786-7646",
+      "district": 24,
+      "chamber": "Senator",
+      "email": "mike.chapman@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/24/0"
+    },
+    {
+      "name": "Adam Bernbaum",
+      "last": "Bernbaum",
+      "party": "D",
+      "phone": "360-786-7916",
+      "district": 24,
+      "chamber": "Representative",
+      "email": "adam.bernbaum@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/24/1"
+    },
+    {
+      "name": "Kaylee Kuehn",
+      "last": "Kuehn",
+      "party": "D",
+      "phone": "",
+      "district": 24,
+      "chamber": "Representative",
+      "email": "kaylee.kuehn@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    }
+  ],
+  "25": [
+    {
+      "name": "Chris Gildon",
+      "last": "Gildon",
+      "party": "R",
+      "phone": "360-786-7648",
+      "district": 25,
+      "chamber": "Senator",
+      "email": "chris.gildon@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/25/0"
+    },
+    {
+      "name": "David Berg",
+      "last": "Berg",
+      "party": "D",
+      "phone": "",
+      "district": 25,
+      "chamber": "Representative",
+      "email": "david.berg@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Jenn Marie Strickling",
+      "last": "Strickling",
+      "party": "D",
+      "phone": "",
+      "district": 25,
+      "chamber": "Representative",
+      "email": "jennmarie.strickling@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    }
+  ],
+  "26": [
+    {
+      "name": "Deborah Krishnadasan",
+      "last": "Krishnadasan",
+      "party": "D",
+      "phone": "360-786-7650",
+      "district": 26,
+      "chamber": "Senator",
+      "email": "deborah.krishnadasan@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/26/0"
+    },
+    {
+      "name": "Adison Richards",
+      "last": "Richards",
+      "party": "D",
+      "phone": "360-786-7964",
+      "district": 26,
+      "chamber": "Representative",
+      "email": "adison.richards@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/26/1"
+    },
+    {
+      "name": "Renee Hernandez Greenfield",
+      "last": "Hernandez Greenfield",
+      "party": "D",
+      "phone": "",
+      "district": 26,
+      "chamber": "Representative",
+      "email": "renee.hernandezgreenfield@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    }
+  ],
+  "27": [
+    {
+      "name": "Yasmin Trudeau",
+      "last": "Trudeau",
+      "party": "D",
+      "phone": "360-786-7652",
+      "district": 27,
+      "chamber": "Senator",
+      "email": "yasmin.trudeau@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/27/0"
+    },
+    {
+      "name": "Laurie Jinkins",
+      "last": "Jinkins",
+      "party": "D",
+      "phone": "360-786-7930",
+      "district": 27,
+      "chamber": "Representative",
+      "email": "laurie.jinkins@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/27/1"
+    },
+    {
+      "name": "Jake Fey",
+      "last": "Fey",
+      "party": "D",
+      "phone": "360-786-7974",
+      "district": 27,
+      "chamber": "Representative",
+      "email": "jake.fey@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/27/2"
+    }
+  ],
+  "28": [
+    {
+      "name": "T'wina Nobles",
+      "last": "Nobles",
+      "party": "D",
+      "phone": "360-786-7654",
+      "district": 28,
+      "chamber": "Senator",
+      "email": "twina.nobles@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/28/0"
+    },
+    {
+      "name": "Mari Leavitt",
+      "last": "Leavitt",
+      "party": "D",
+      "phone": "360-786-7890",
+      "district": 28,
+      "chamber": "Representative",
+      "email": "mari.leavitt@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/28/1"
+    },
+    {
+      "name": "Dan Bronoske",
+      "last": "Bronoske",
+      "party": "D",
+      "phone": "360-786-7958",
+      "district": 28,
+      "chamber": "Representative",
+      "email": "dan.bronoske@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/28/2"
+    }
+  ],
+  "29": [
+    {
+      "name": "Sharlett Mena",
+      "last": "Mena",
+      "party": "D",
+      "phone": "360-786-7656",
+      "district": 29,
+      "chamber": "Senator",
+      "email": "sharlett.mena@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Krista Perez",
+      "last": "Perez",
+      "party": "D",
+      "phone": "",
+      "district": 29,
+      "chamber": "Representative",
+      "email": "krista.perez@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Patrick Stickney",
+      "last": "Stickney",
+      "party": "D",
+      "phone": "",
+      "district": 29,
+      "chamber": "Representative",
+      "email": "patrick.stickney@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    }
+  ],
+  "30": [
+    {
+      "name": "Claire Wilson",
+      "last": "Wilson",
+      "party": "D",
+      "phone": "360-786-7658",
+      "district": 30,
+      "chamber": "Senator",
+      "email": "claire.wilson@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/30/0"
+    },
+    {
+      "name": "Jamila Taylor",
+      "last": "Taylor",
+      "party": "D",
+      "phone": "360-786-7898",
+      "district": 30,
+      "chamber": "Representative",
+      "email": "jamila.taylor@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/30/1"
+    },
+    {
+      "name": "Kristine Reeves",
+      "last": "Reeves",
+      "party": "D",
+      "phone": "360-786-7830",
+      "district": 30,
+      "chamber": "Representative",
+      "email": "kristine.reeves@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/30/2"
+    }
+  ],
+  "31": [
+    {
+      "name": "Phil Fortunato",
+      "last": "Fortunato",
+      "party": "R",
+      "phone": "360-786-7660",
+      "district": 31,
+      "chamber": "Senator",
+      "email": "phil.fortunato@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/31/0"
+    },
+    {
+      "name": "Drew Stokesbary",
+      "last": "Stokesbary",
+      "party": "R",
+      "phone": "360-786-7846",
+      "district": 31,
+      "chamber": "Representative",
+      "email": "drew.stokesbary@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/31/1"
+    },
+    {
+      "name": "Joshua Penner",
+      "last": "Penner",
+      "party": "R",
+      "phone": "360-786-7866",
+      "district": 31,
+      "chamber": "Representative",
+      "email": "joshua.penner@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/31/2"
+    }
+  ],
+  "32": [
+    {
+      "name": "Cindy Ryu",
+      "last": "Ryu",
+      "party": "D",
+      "phone": "360-786-7880",
+      "district": 32,
+      "chamber": "Senator",
+      "email": "cindy.ryu@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Danica Noble",
+      "last": "Noble",
+      "party": "D",
+      "phone": "",
+      "district": 32,
+      "chamber": "Representative",
+      "email": "danica.noble@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Lauren Davis",
+      "last": "Davis",
+      "party": "D",
+      "phone": "360-786-7910",
+      "district": 32,
+      "chamber": "Representative",
+      "email": "lauren.davis@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/32/2"
+    }
+  ],
+  "33": [
+    {
+      "name": "Tina Orwall",
+      "last": "Orwall",
+      "party": "D",
+      "phone": "360-786-7664",
+      "district": 33,
+      "chamber": "Senator",
+      "email": "tina.orwall@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/33/0"
+    },
+    {
+      "name": "Edwin Obras",
+      "last": "Obras",
+      "party": "D",
+      "phone": "360-786-7834",
+      "district": 33,
+      "chamber": "Representative",
+      "email": "edwin.obras@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/33/1"
+    },
+    {
+      "name": "Mia Gregerson",
+      "last": "Gregerson",
+      "party": "D",
+      "phone": "360-786-7868",
+      "district": 33,
+      "chamber": "Representative",
+      "email": "mia.gregerson@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/33/2"
+    }
+  ],
+  "34": [
+    {
+      "name": "Emily Alvarado",
+      "last": "Alvarado",
+      "party": "D",
+      "phone": "360-786-7667",
+      "district": 34,
+      "chamber": "Senator",
+      "email": "emily.alvarado@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/34/0"
+    },
+    {
+      "name": "Brianna Thomas",
+      "last": "Thomas",
+      "party": "D",
+      "phone": "360-786-7978",
+      "district": 34,
+      "chamber": "Representative",
+      "email": "brianna.thomas@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/34/1"
+    },
+    {
+      "name": "Joe Fitzgibbon",
+      "last": "Fitzgibbon",
+      "party": "D",
+      "phone": "360-786-7952",
+      "district": 34,
+      "chamber": "Representative",
+      "email": "joe.fitzgibbon@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/34/2"
+    }
+  ],
+  "35": [
+    {
+      "name": "Drew MacEwen",
+      "last": "MacEwen",
+      "party": "R",
+      "phone": "360-786-7668",
+      "district": 35,
+      "chamber": "Senator",
+      "email": "drew.macewen@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/35/0"
+    },
+    {
+      "name": "Dan Griffey",
+      "last": "Griffey",
+      "party": "R",
+      "phone": "360-786-7966",
+      "district": 35,
+      "chamber": "Representative",
+      "email": "dan.griffey@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/35/1"
+    },
+    {
+      "name": "Travis Couture",
+      "last": "Couture",
+      "party": "R",
+      "phone": "360-786-7902",
+      "district": 35,
+      "chamber": "Representative",
+      "email": "travis.couture@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/35/2"
+    }
+  ],
+  "36": [
+    {
+      "name": "Noel Frame",
+      "last": "Frame",
+      "party": "D",
+      "phone": "360-786-7670",
+      "district": 36,
+      "chamber": "Senator",
+      "email": "noel.frame@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/36/0"
+    },
+    {
+      "name": "Julia Reed",
+      "last": "Reed",
+      "party": "D",
+      "phone": "360-786-7814",
+      "district": 36,
+      "chamber": "Representative",
+      "email": "julia.reed@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/36/1"
+    },
+    {
+      "name": "Liz Berry",
+      "last": "Berry",
+      "party": "D",
+      "phone": "360-786-7860",
+      "district": 36,
+      "chamber": "Representative",
+      "email": "liz.berry@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/36/2"
+    }
+  ],
+  "37": [
+    {
+      "name": "Chipalo Street",
+      "last": "Street",
+      "party": "D",
+      "phone": "360-786-7688",
+      "district": 37,
+      "chamber": "Senator",
+      "email": "chipalo.street@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Jaelynn Scott",
+      "last": "Scott",
+      "party": "D",
+      "phone": "",
+      "district": 37,
+      "chamber": "Representative",
+      "email": "jaelynn.scott@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Kelabe Tewolde",
+      "last": "Tewolde",
+      "party": "D",
+      "phone": "",
+      "district": 37,
+      "chamber": "Representative",
+      "email": "kelabe.tewolde@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    }
+  ],
+  "38": [
+    {
+      "name": "June Robinson",
+      "last": "Robinson",
+      "party": "D",
+      "phone": "360-786-7674",
+      "district": 38,
+      "chamber": "Senator",
+      "email": "june.robinson@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/38/0"
+    },
+    {
+      "name": "Julio Cortes",
+      "last": "Cortes",
+      "party": "D",
+      "phone": "360-786-7840",
+      "district": 38,
+      "chamber": "Representative",
+      "email": "julio.cortes@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/38/1"
+    },
+    {
+      "name": "Mary Fosse",
+      "last": "Fosse",
+      "party": "D",
+      "phone": "360-786-7864",
+      "district": 38,
+      "chamber": "Representative",
+      "email": "mary.fosse@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/38/2"
+    }
+  ],
+  "39": [
+    {
+      "name": "Keith Wagoner",
+      "last": "Wagoner",
+      "party": "R",
+      "phone": "360-786-7676",
+      "district": 39,
+      "chamber": "Senator",
+      "email": "keith.wagoner@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/39/0"
+    },
+    {
+      "name": "Sam Low",
+      "last": "Low",
+      "party": "R",
+      "phone": "360-786-7967",
+      "district": 39,
+      "chamber": "Representative",
+      "email": "sam.low@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/39/1"
+    },
+    {
+      "name": "Steve Ewing",
+      "last": "Ewing",
+      "party": "R",
+      "phone": "",
+      "district": 39,
+      "chamber": "Representative",
+      "email": "steve.ewing@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    }
+  ],
+  "40": [
+    {
+      "name": "Liz Lovelett",
+      "last": "Lovelett",
+      "party": "D",
+      "phone": "360-786-7678",
+      "district": 40,
+      "chamber": "Senator",
+      "email": "liz.lovelett@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/40/0"
+    },
+    {
+      "name": "Debra Lekanoff",
+      "last": "Lekanoff",
+      "party": "D",
+      "phone": "360-786-7800",
+      "district": 40,
+      "chamber": "Representative",
+      "email": "debra.lekanoff@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/40/1"
+    },
+    {
+      "name": "Alex Ramel",
+      "last": "Ramel",
+      "party": "D",
+      "phone": "360-786-7970",
+      "district": 40,
+      "chamber": "Representative",
+      "email": "alex.ramel@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/40/2"
+    }
+  ],
+  "41": [
+    {
+      "name": "Lisa Wellman",
+      "last": "Wellman",
+      "party": "D",
+      "phone": "360-786-7641",
+      "district": 41,
+      "chamber": "Senator",
+      "email": "lisa.wellman@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/41/0"
+    },
+    {
+      "name": "Janice Zahn",
+      "last": "Zahn",
+      "party": "D",
+      "phone": "360-786-7894",
+      "district": 41,
+      "chamber": "Representative",
+      "email": "janice.zahn@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/41/1"
+    },
+    {
+      "name": "My-Linh Thai",
+      "last": "Thai",
+      "party": "D",
+      "phone": "360-786-7926",
+      "district": 41,
+      "chamber": "Representative",
+      "email": "my-linh.thai@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/41/2"
+    }
+  ],
+  "42": [
+    {
+      "name": "Michael Shepard",
+      "last": "Shepard",
+      "party": "D",
+      "phone": "",
+      "district": 42,
+      "chamber": "Senator",
+      "email": "michael.shepard@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Alicia Rule",
+      "last": "Rule",
+      "party": "D",
+      "phone": "360-786-7980",
+      "district": 42,
+      "chamber": "Representative",
+      "email": "alicia.rule@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/42/1"
+    },
+    {
+      "name": "Joe Timmons",
+      "last": "Timmons",
+      "party": "D",
+      "phone": "360-786-7854",
+      "district": 42,
+      "chamber": "Representative",
+      "email": "joe.timmons@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/42/2"
+    }
+  ],
+  "43": [
+    {
+      "name": "Jamie Pedersen",
+      "last": "Pedersen",
+      "party": "D",
+      "phone": "360-786-7628",
+      "district": 43,
+      "chamber": "Senator",
+      "email": "jamie.pedersen@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/43/0"
+    },
+    {
+      "name": "Nicole Macri",
+      "last": "Macri",
+      "party": "D",
+      "phone": "360-786-7826",
+      "district": 43,
+      "chamber": "Representative",
+      "email": "nicole.macri@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/43/1"
+    },
+    {
+      "name": "Shaun Scott",
+      "last": "Scott",
+      "party": "D",
+      "phone": "360-786-7920",
+      "district": 43,
+      "chamber": "Representative",
+      "email": "shaun.scott@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/43/2"
+    }
+  ],
+  "44": [
+    {
+      "name": "John Lovick",
+      "last": "Lovick",
+      "party": "D",
+      "phone": "360-786-7686",
+      "district": 44,
+      "chamber": "Senator",
+      "email": "john.lovick@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/44/0"
+    },
+    {
+      "name": "Brandy Donaghy",
+      "last": "Donaghy",
+      "party": "D",
+      "phone": "360-786-7804",
+      "district": 44,
+      "chamber": "Representative",
+      "email": "brandy.donaghy@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/44/1"
+    },
+    {
+      "name": "April Berg",
+      "last": "Berg",
+      "party": "D",
+      "phone": "360-786-7892",
+      "district": 44,
+      "chamber": "Representative",
+      "email": "april.berg@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/44/2"
+    }
+  ],
+  "45": [
+    {
+      "name": "Manka Dhingra",
+      "last": "Dhingra",
+      "party": "D",
+      "phone": "360-786-7672",
+      "district": 45,
+      "chamber": "Senator",
+      "email": "manka.dhingra@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/45/0"
+    },
+    {
+      "name": "Roger Goodman",
+      "last": "Goodman",
+      "party": "D",
+      "phone": "360-786-7878",
+      "district": 45,
+      "chamber": "Representative",
+      "email": "roger.goodman@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/45/1"
+    },
+    {
+      "name": "Vanessa Kritzer",
+      "last": "Kritzer",
+      "party": "D",
+      "phone": "",
+      "district": 45,
+      "chamber": "Representative",
+      "email": "vanessa.kritzer@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    }
+  ],
+  "46": [
+    {
+      "name": "Javier Valdez",
+      "last": "Valdez",
+      "party": "D",
+      "phone": "360-786-7690",
+      "district": 46,
+      "chamber": "Senator",
+      "email": "javier.valdez@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/46/0"
+    },
+    {
+      "name": "Gerry Pollet",
+      "last": "Pollet",
+      "party": "D",
+      "phone": "360-786-7886",
+      "district": 46,
+      "chamber": "Representative",
+      "email": "gerry.pollet@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/46/1"
+    },
+    {
+      "name": "Darya Farivar",
+      "last": "Farivar",
+      "party": "D",
+      "phone": "360-786-7818",
+      "district": 46,
+      "chamber": "Representative",
+      "email": "darya.farivar@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/46/2"
+    }
+  ],
+  "47": [
+    {
+      "name": "Claudia Kauffman",
+      "last": "Kauffman",
+      "party": "D",
+      "phone": "360-786-7692",
+      "district": 47,
+      "chamber": "Senator",
+      "email": "claudia.kauffman@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/47/0"
+    },
+    {
+      "name": "Debra Entenman",
+      "last": "Entenman",
+      "party": "D",
+      "phone": "360-786-7918",
+      "district": 47,
+      "chamber": "Representative",
+      "email": "debra.entenman@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/47/1"
+    },
+    {
+      "name": "Chris Stearns",
+      "last": "Stearns",
+      "party": "D",
+      "phone": "360-786-7858",
+      "district": 47,
+      "chamber": "Representative",
+      "email": "chris.stearns@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/47/2"
+    }
+  ],
+  "48": [
+    {
+      "name": "Vandana Slatter",
+      "last": "Slatter",
+      "party": "D",
+      "phone": "360-786-7694",
+      "district": 48,
+      "chamber": "Senator",
+      "email": "vandana.slatter@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/48/0"
+    },
+    {
+      "name": "Osman Salahuddin",
+      "last": "Salahuddin",
+      "party": "D",
+      "phone": "360-786-7936",
+      "district": 48,
+      "chamber": "Representative",
+      "email": "osman.salahuddin@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/48/1"
+    },
+    {
+      "name": "Jessica Forsythe",
+      "last": "Forsythe",
+      "party": "D",
+      "phone": "",
+      "district": 48,
+      "chamber": "Representative",
+      "email": "jessica.forsythe@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    }
+  ],
+  "49": [
+    {
+      "name": "Annette Cleveland",
+      "last": "Cleveland",
+      "party": "D",
+      "phone": "360-786-7696",
+      "district": 49,
+      "chamber": "Senator",
+      "email": "annette.cleveland@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/49/0"
+    },
+    {
+      "name": "Kim Harless Felix",
+      "last": "Harless Felix",
+      "party": "D",
+      "phone": "",
+      "district": 49,
+      "chamber": "Representative",
+      "email": "kim.harlessfelix@leg.wa.gov",
+      "url": "https://leg.wa.gov/legislators/?activeView=MemberList"
+    },
+    {
+      "name": "Monica Jurado Stonier",
+      "last": "Stonier",
+      "party": "D",
+      "phone": "360-786-7872",
+      "district": 49,
+      "chamber": "Representative",
+      "email": "monica.stonier@leg.wa.gov",
+      "url": "https://app.leg.wa.gov/pbc/memberEmail/49/2"
+    }
+  ]
+}

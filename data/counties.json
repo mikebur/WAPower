@@ -1,0 +1,47 @@
+{
+  "Pierce": {
+    "email": "pccouncil@piercecountywa.gov",
+    "url": "https://www.piercecountywa.gov/3301/Council-Contact-Information",
+    "name": "Pierce County Council"
+  },
+  "Snohomish": {
+    "email": "contact.council@snoco.org",
+    "url": "https://snohomishcountywa.gov/Council",
+    "name": "Snohomish County Council"
+  },
+  "Kitsap": {
+    "email": "kitsapcommissioners@kitsap.gov",
+    "url": "https://www.kitsap.gov/BOC_p/Pages/Contact.aspx",
+    "name": "Kitsap County Board of Commissioners"
+  },
+  "Thurston": {
+    "email": "county.commissioners@co.thurston.wa.us",
+    "url": "https://www.thurstoncountywa.gov/bocc/contact",
+    "name": "Thurston County Board of Commissioners"
+  },
+  "Whatcom": {
+    "email": "council@co.whatcom.wa.us",
+    "url": "https://www.whatcomcounty.us/1510/Councilmembers",
+    "name": "Whatcom County Council"
+  },
+  "Skagit": {
+    "email": "commissioners@skagitcountywa.gov",
+    "url": "https://www.skagitcountywa.gov/government/board-of-county-commissioners/",
+    "name": "Skagit County Board of Commissioners"
+  },
+  "Kittitas": {
+    "email": "bocc@co.kittitas.wa.us",
+    "url": "https://www.co.kittitas.wa.us/boc/default.aspx",
+    "name": "Kittitas County Board of Commissioners"
+  },
+  "Island": {
+    "email": "commentbocc@islandcountywa.gov",
+    "url": "https://islandcountywa.gov/226/Board-of-Island-County-Commissioners",
+    "name": "Island County Board of Commissioners"
+  },
+  "Lewis": {
+    "email": "bocc@lewiscountywa.gov",
+    "url": "https://lewiscountywa.gov/offices/commissioners/public-comment/",
+    "name": "Lewis County Board of Commissioners"
+  }
+}
