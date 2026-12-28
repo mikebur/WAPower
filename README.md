@@ -74,6 +74,8 @@ The Worker check uses recorded responses. To try the built app, choose one optio
 
 Start with a Linux container that has Node.js 24, npm 11, a current system CA certificate bundle and a clean copy of the repository. Install dependencies inside the container so native packages match its operating system and architecture. Allow outbound HTTPS for the registry and public lookup services. If certificate verification fails, check the container’s trust store and keep TLS verification enabled.
 
+**Private preview.** Use a supported Docker Engine release (28.0.0 or later) with standard NAT bridge isolation and no direct routing to the container. On older releases, other devices on the same local network segment may reach ports published to localhost. If you can’t confirm these conditions, run `npm run build` and `npm start` directly on the host for a loopback-only preview.
+
 When creating the container, [publish its port to host loopback only](https://docs.docker.com/engine/network/port-publishing/). For Docker, replace `HOST_PORT` in `-p 127.0.0.1:HOST_PORT:8787` with an unused port of your choice. Use an isolated network and avoid host networking. Run the following inside the container from the repository root.
 
 ```sh
