@@ -72,6 +72,12 @@ Verify new deadlines and contacts against official sources before changing revie
 
 The first public commit contains the application from hosted version 21. The public hosting manifest omits the production project identifier. Publishing the live site is a separate, owner-approved step.
 
+## Changes and releases
+
+[WAPower on GitHub](https://github.com/mikebur/WAPower) is the source of truth. Start from the latest `origin/main`, commit and push changes to a topic branch, then open a pull request against `main`. Include source, tests, assets and documentation together. Describe the checks you ran and any review steps.
+
+After review and merge, publish only from the verified merged commit with the owner's approval. Record the commit, pull request, hosted version and signed-out verification result in the release handoff. See [project instructions](AGENTS.md) for the full workflow.
+
 ## Credits
 
 Created by [mikebur](https://github.com/mikebur) and ChatGPT Astra 6.3. See the [MIT license](LICENSE) and the bundled [shadcn stylesheet license](vendor/shadcn-tailwind-4.13.0.LICENSE.md).
