@@ -47,11 +47,12 @@ Open the local URL printed in your terminal. To try lookup without using your ho
 
 ## Check a change
 
-Run these commands from the repository root for focused checks of lookup, draft wording, privacy, the production build and the compiled Worker.
+Every pull request into `main` must pass [WAPower build and tests](.github/workflows/ci.yml) against the latest `main`. The check runs on Node.js 24 with read-only repository access. It does not deploy the site. To reproduce it from the repository root, run the following commands.
 
 ```sh
-node --test --test-name-pattern='all five letters|personal impact|impact wording|typed address|privacy:|public comments require' tests/lookup.test.mjs tests/review.test.mjs
-node_modules/.bin/tsc --noEmit
+npm ci
+npm run typecheck
+npm test
 npm run build
 node tests/built-worker.mjs
 ```
