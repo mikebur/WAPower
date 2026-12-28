@@ -1,6 +1,6 @@
 # WA Power Accountability Action Hub
 
-[Open the live site](https://wapower.hothousesoftware.com/) · [Maintenance guide](docs/maintenance.md) · [MIT license](LICENSE)
+[Project sources and recreation prompts](PROJECT-PROVENANCE.md) · [Maintenance guide](docs/maintenance.md) · [MIT license](LICENSE)
 
 Washington residents can find their elected officials and prepare emails about Puget Sound Energy (PSE) rates, outages and infrastructure. The drafts ask PSE to earn higher returns by meeting measurable reliability targets. They also ask shareholders to bear the cost of missed targets and fines.
 
@@ -21,9 +21,9 @@ Check the [UTC rate case orders](https://www.utc.wa.gov/casedocket/2026/260005/o
 ## Prepare a message
 
 1. Enter a Washington street address, city, ZIP code and full name. You can type everything manually. To write only to the UTC, choose **Review draft** on action 1 or 2 and enter your name.
-2. Check which details you want to share. Your street address starts on for state, local and PSE drafts. UTC drafts only use a mailing address you add under **UTC reply details**.
+2. Check which details you want to share. State, local and PSE drafts include your street address by default. Clear the address checkbox to omit it. UTC drafts only use a mailing address you add under **UTC reply details**.
 3. Select **Find My Officials**. Check the district and recipients, then choose the services on your PSE bill or leave **I’m unsure** selected.
-4. Choose **Review draft** for any action. Pick a tone, describe your outage experience if you wish, and edit the subject and body. Shareholder-funded credits start on. **Include clean energy costs and refunds** starts off and adds supporting sources when selected.
+4. Choose **Review draft** for any action. Pick a tone, describe your outage experience if you wish, and edit the subject and body. Drafts request shareholder-funded credits by default. Select **Include clean energy costs and refunds** to add figures and supporting sources.
 5. Check the recipients and signature. Select **Open in Email App** and review the complete message before sending. If your mail app cuts off a long draft, copy the address, subject and body separately. **Mark as done** saves a checkmark on this device.
 
 ## Privacy
@@ -34,20 +34,25 @@ Names, personal stories and drafts stay in the browser during lookup. Copying or
 
 ## Run locally
 
-Use Git, Node.js 24 and npm. The app uses React, TypeScript, Vinext and a Cloudflare Worker. Local development needs no API key, database or hosting account.
+Use **Node.js 24 and npm 11** to match the setup tested on macOS and Linux. Local development requires no hosting account, database or API key.
 
-```sh
-git clone https://github.com/mikebur/WAPower.git
-cd WAPower
-npm ci
-npm run dev
-```
+1. On the repository page, choose **Code** and copy the clone URL or download and extract the source archive. If you plan to contribute, use a Git clone. To reproduce a specific revision, check out its commit before installing dependencies.
+2. Open a terminal in the directory containing both `package.json` and `package-lock.json`. Run the following commands.
 
-Open the local URL printed in your terminal. To try lookup without using your home address, enter **15670 NE 85th St, Redmond, WA 98052** (Redmond City Hall) and a test name. Stop the server with Control-C.
+   ```sh
+   node --version
+   npm --version
+   npm ci
+   npm run dev
+   ```
+
+3. Open the local URL printed by the server. Try **Find My Officials** with a public facility from [the sample data](data/review-samples.json) and a fictional full name. Check that the district matches the example. Stop the server with Control-C.
+
+[The clean install](https://docs.npmjs.com/cli/v11/commands/npm-ci/) uses the lockfile and replaces the existing dependency directory. It needs registry access or a cache containing every required package for the target platform. With a populated cache, use `npm ci --offline` to prevent registry requests. If a package is missing, repeat the install with network access. Live address lookup still needs internet access.
 
 ## Check a change
 
-Every pull request into `main` must pass [WAPower build and tests](.github/workflows/ci.yml) against the latest `main`. The check runs on Node.js 24 with read-only repository access. It does not deploy the site. To reproduce it from the repository root, run the following commands.
+Every pull request into `main` must pass [WAPower build and tests](.github/workflows/ci.yml) against the latest `main`. Run these commands in order from the repository root to reproduce the check. Skip the install if you just completed it with the same lockfile.
 
 ```sh
 npm ci
@@ -57,7 +62,31 @@ npm run build
 node tests/built-worker.mjs
 ```
 
-The Worker check uses recorded examples. For a live lookup after building, run `node scripts/connected-review.mjs` and open the loopback URL it prints. For a standalone review with sample addresses only, run `node scripts/offline-review.mjs WA-Power-Review.html`.
+The Worker check uses recorded responses. To try the built app, choose one option below. None of these commands publishes the site.
+
+| Goal | Command | What to expect |
+| --- | --- | --- |
+| Review a live lookup locally | `node scripts/connected-review.mjs` | Open the printed loopback URL. Leave the process running while you review. |
+| Run the built Worker in Wrangler | `npm start` | Open the local URL Wrangler prints. Stop with Control-C. |
+| Review without sending lookup requests | `node scripts/offline-review.mjs WA-Power-Review.html` | Open the generated HTML file. Only the bundled public samples work. |
+
+## Optional isolated container preview
+
+Start with a Linux container that has Node.js 24, npm 11, a current system CA certificate bundle and a clean copy of the repository. Install dependencies inside the container so native packages match its operating system and architecture. Allow outbound HTTPS for the registry and public lookup services. If certificate verification fails, check the container’s trust store and keep TLS verification enabled.
+
+**Private preview.** Use a supported Docker Engine release (28.0.0 or later) with standard NAT bridge isolation and no direct routing to the container. On older releases, other devices on the same local network segment may reach ports published to localhost. If you can’t confirm these conditions, run `npm run build` and `npm start` directly on the host for a loopback-only preview.
+
+When creating the container, [publish its port to host loopback only](https://docs.docker.com/engine/network/port-publishing/). For Docker, replace `HOST_PORT` in `-p 127.0.0.1:HOST_PORT:8787` with an unused port of your choice. Use an isolated network and avoid host networking. Run the following inside the container from the repository root.
+
+```sh
+npm ci
+npm run build
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --local --ip 0.0.0.0 --port 8787 --inspector-port 0
+```
+
+Open `http://127.0.0.1:HOST_PORT/` on the host using the port you chose. The all-interface bind belongs inside the container. For a normal workstation preview, `npm start` already binds to loopback.
+
+Keep Docker’s default network selection unless it reports address pool exhaustion. In that case, check existing routes and Docker networks, then use a dedicated network with an unused, non-overlapping subnet. Leave networks used by other projects intact.
 
 ## Maintain the project
 
@@ -71,14 +100,14 @@ The Worker check uses recorded examples. For a live lookup after building, run `
 
 Verify new deadlines and contacts against official sources before changing review dates. See the [maintenance guide](docs/maintenance.md), [historical design checks](docs/design-qa.md) and [original starter notes](docs/vinext-starter.md).
 
-The first public commit contains the application from hosted version 21. The public hosting manifest omits the production project identifier. Publishing the live site is a separate, owner-approved step.
+For the research behind the drafts, interpretation limits and reusable reconstruction prompts, read [Project provenance](PROJECT-PROVENANCE.md).
 
 ## Changes and releases
 
-[WAPower on GitHub](https://github.com/mikebur/WAPower) is the source of truth. Start from the latest `origin/main`, commit and push changes to a topic branch, then open a pull request against `main`. Include source, tests, assets and documentation together. Describe the checks you ran and any review steps.
+The upstream GitHub repository is the source of truth. Fetch the latest `main` from the upstream repository (`origin/main` for a direct clone), commit and push changes to a topic branch, then open a pull request against `main`. Include source, tests, assets and documentation together. Describe the checks you ran and any review steps.
 
 After review and merge, publish only from the verified merged commit with the owner's approval. Record the commit, pull request, hosted version and signed-out verification result in the release handoff. See [project instructions](AGENTS.md) for the full workflow.
 
 ## Credits
 
-Created by [mikebur](https://github.com/mikebur) and ChatGPT Astra 6.3. See the [MIT license](LICENSE) and the bundled [shadcn stylesheet license](vendor/shadcn-tailwind-4.13.0.LICENSE.md).
+Git history records contributor credits, including ChatGPT Astra 6.3. See the [MIT license](LICENSE) and the bundled [shadcn stylesheet license](vendor/shadcn-tailwind-4.13.0.LICENSE.md).
