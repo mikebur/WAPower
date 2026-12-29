@@ -3,7 +3,7 @@ import {dayInWA,urls} from './records.ts'
 
 type Person = typeof incomingDirectory[1][0]
 export type Match = {
-  county:string, city:string, ld:number, council:number|null,
+  county:string, city:string, ld:number, council:number|null, point?:{lat:number,lng:number},
   legislators:Person[], roster:string, rosterStatus?:'current'|'verify', rosterNote?:string,
   incoming?:Person[], validUntil?:string, boundaryYear?:number
 }
@@ -171,5 +171,5 @@ export async function lookupRequest(req:Request,fetcher:Fetcher=fetch,now:Date=n
   if(!geo)return json({verifyDistrict:true,error:'We couldn’t match one Washington address. Check the street, city and ZIP code. Try the street address without an apartment or unit number.'},422)
   const {county,city,ld}=geo
   const [members,council]=await Promise.all([getMembers(geo,fetcher,now),county==='King'?kingDistrict(geo,fetcher):null])
-  return json({county,city,ld,council,boundaryYear:geo.boundaryYear,...members})
+  return json({county,city,ld,council,point:{lat:geo.y,lng:geo.x},boundaryYear:geo.boundaryYear,...members})
 }

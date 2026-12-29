@@ -43,8 +43,21 @@ for (const [,path] of mapPage.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)) {
 for (const name of ['pse_counties.json','verified_substations.json','verified_substations.geojson']) {
   assert.deepEqual(readFileSync(mapRoot + 'data/' + name), readFileSync('public/pse-lines/data/' + name))
 }
-assert.equal(mapPage.match(/type="checkbox"/g).length, 8)
-assert.deepEqual([...mapPage.matchAll(/map\.createPane\('([^']+)'\)\.style\.zIndex = (\d+)/g)].map(m=>[m[1],Number(m[2])]), [
+for(const path of ['grid.css','grid.js','geometry.js','coverage.json','live.html']){
+  assert.deepEqual(readFileSync(mapRoot+path),readFileSync('public/pse-lines/'+path))
+}
+const gridRoot='data/pse-infrastructure/'
+const inventory=JSON.parse(readFileSync('dist/client/'+gridRoot+'manifest.json','utf8'))
+assert.equal(inventory.layers.length,8)
+for(const layer of inventory.layers)for(const part of layer.parts){
+  const bytes=readFileSync('dist/client/'+gridRoot+part.file)
+  assert.equal(bytes.length,part.bytes)
+  assert.ok(bytes.length < 25*1024*1024)
+  assert.deepEqual(bytes,readFileSync('public/'+gridRoot+part.file))
+}
+const liveMap=readFileSync(mapRoot+'live.html','utf8')
+assert.equal(liveMap.match(/type="checkbox"/g).length, 8)
+assert.deepEqual([...liveMap.matchAll(/map\.createPane\('([^']+)'\)\.style\.zIndex = (\d+)/g)].map(m=>[m[1],Number(m[2])]), [
   ['refLabelsPane',250], ['countiesPane',350], ['hifldPane',410], ['osmTxPane',420],
   ['osmFeederPane',430], ['osmSubPane',440], ['customPane',460], ['pinsPane',500],
 ])
@@ -91,6 +104,8 @@ try{
     const body=await res.json()
     assert.equal(body.city,row.ld===48?'Redmond':'')
     assert.equal(body.ld,row.ld)
+    assert.deepEqual(body.point,{lat:row.coordinates.y,lng:row.coordinates.x})
+    assert.match(res.headers.get('Cache-Control'),/no-store/)
     assert.equal(body.council,row.council)
     assert.equal(body.legislators.length,3)
     assert.equal(body.roster,period)

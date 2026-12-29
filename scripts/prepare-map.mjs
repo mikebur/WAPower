@@ -8,7 +8,7 @@ export async function prepareMap() {
   const dir = resolve('public/pse-lines/assets')
   await mkdir(dir, { recursive: true })
   const result = await postcss([tailwind({ optimize: true })]).process(
-    '@import "tailwindcss" source(none); @source "./index.html";',
+    '@import "tailwindcss" source(none); @source "./live.html";',
     { from: resolve('public/pse-lines/map.css') },
   )
   await writeFile(resolve(dir, 'map.css'), result.css)

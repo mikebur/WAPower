@@ -1,0 +1,40 @@
+[
+  [
+    "Service area & feeders",
+    "PSE’s Hosting Capacity Analysis covers eight electric counties and 13 planning regions. Its primary circuits do not say which sections run overhead or underground. A nearby circuit does not establish who supplies your address. Some feeder IDs occur more than once.",
+    "PSE feeder data",
+    "https://esri.pse.com/hosting/rest/services/Hosted/External_PSE_Public_HCA_Gen/FeatureServer/2"
+  ],
+  [
+    "Transmission",
+    "The PSE filter combines HIFLD ownership records with King County 115 kV franchise lines. Orange Bonneville Power Administration corridors show interconnections. Public data does not identify PSE lease or wheeling agreements.",
+    "BPA transmission",
+    "https://services3.arcgis.com/Iz3chmSt4P7oOoZy/ArcGIS/rest/services/BPA_TransmissionLines_View/FeatureServer/0"
+  ],
+  [
+    "Local lines & substations",
+    "King County’s 2020 right-of-way inventory and 941 Island County vaults supplement partial OpenStreetMap coverage. Residential laterals may be missing. Substations come from HIFLD and OpenStreetMap and may serve other utilities.",
+    "King County inventory",
+    "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/FacilitiesinROW2020byUtility/FeatureServer/0"
+  ],
+  [
+    "Easements & rights-of-way",
+    "Only Pierce County supplies countywide easement polygons in this snapshot. It includes other operators and non-electric records. Generalized BPA and Kittitas rights-of-way are separate. Missing geometry does not rule out an easement. Check deeds and plats with the county auditor.",
+    "Pierce County easements",
+    "https://services2.arcgis.com/1UvBaQ5y1ubjUPmd/arcgis/rest/services/Encumbrances_Easements_polygons/FeatureServer/2"
+  ],
+  [
+    "Parcel candidates",
+    "The source bundle includes unrelated owners and blank property labels. We retain explicit PSE, Puget Sound Energy and Puget Power name matches across eight counties. These are leads for research. Verify ownership with the assessor. Ownership alone does not establish an easement."
+  ],
+  [
+    "Location & privacy",
+    "The hub shares the lookup point and county in memory with its linked map tab. Esri receives tile requests for the visible area. Infrastructure layers use local files. The optional live map also requests data from ArcGIS and Overpass."
+  ],
+  [
+    "Original files",
+    "The original ZIP includes unfiltered parcel candidates. My Maps KMZ simplifies geometry and omits some short branches. This map uses the full GeoJSON geometry for retained features. OpenStreetMap data © OpenStreetMap contributors, ODbL.",
+    "OpenStreetMap license",
+    "https://www.openstreetmap.org/copyright"
+  ]
+]

@@ -147,7 +147,7 @@ function PrivacyDetails({suggest,setSuggest}:{suggest:boolean,setSuggest:(value:
       <p>The app writes your drafts here. It never uploads your name, reply details, outage story or edits to look up officials. It saves the numbers of completed checklist items in this browser.</p>
     </section>
     {!offlineReview&&<section><h3>What does PSE Lines share?</h3>
-      <p>The map opens in a separate tab. It requests data from Esri and Overpass for the area you view, including areas shown after importing a file. The file stays in your browser. The hub doesn’t pass your address, name or drafts to the map.</p>
+      <p>PSE Lines opens in a separate tab. After a successful lookup the linked map centers on your location. Only the coordinates, county and display settings pass between tabs in memory. The map URL contains no address or coordinates. Esri receives tile requests for the area you view. The optional live map also contacts ArcGIS and Overpass. Imported files stay in your browser.</p>
     </section>}
     {!offlineReview&&<section><h3>How do the footer counts work?</h3>
       <p>The site stores two totals. It counts first visits when a browser has no “counted” flag for this site. Every browser saves the same flag. Clearing site data, private browsing or switching devices can count you again. Shared browsers count once. Browsers that block storage may be missed.</p>
@@ -414,6 +414,22 @@ export default function Home(){
   }
   const [fontSize,setFontSize]=useState(1)
   const [contrast,setContrast]=useState(false)
+  // A random, per-page channel pairs only this hub and maps opened from it.
+  // Never serialize the lookup point into a link, local storage or a draft.
+  const [mapKey,setMapKey]=useState('')
+  useEffect(()=>{
+    if(!offlineReview && 'BroadcastChannel' in window && typeof window.crypto?.randomUUID==='function')setMapKey(crypto.randomUUID())
+  },[])
+  useEffect(()=>{
+    if(!mapKey)return
+    const channel=new BroadcastChannel('pse-lines-'+mapKey)
+    const sync=()=>channel.postMessage({type:'lookup',size:fontSize,contrast,
+      point:previousMatch?.point?{...previousMatch.point,county:previousMatch.county}:null})
+    channel.onmessage=event=>{if(event.data==='ready')sync()}
+    sync()
+    return ()=>channel.close()
+  },[mapKey,previousMatch,fontSize,contrast])
+  const mapUrl=mapKey?'/pse-lines/#'+mapKey:'/pse-lines/'
   const [navigation,setNavigation]=useState(false)
   useEffect(()=>{
     const root=document.documentElement
@@ -449,7 +465,7 @@ export default function Home(){
         <button onClick={()=>{setNavigation(false);showFacts(true)}}>UK vs WA<span> Comparison</span></button>
       </nav>
       <div className="header-links">
-        {!offlineReview&&<a className="guide-link" href="/pse-lines/" target="_blank" rel="noopener noreferrer" title="Open the PSE grid map in a new tab"><MapIcon size={18} aria-hidden="true"/>PSE Lines</a>}
+        {!offlineReview&&<a className="guide-link" href={mapUrl} target="_blank" rel="noopener noreferrer" title="Open the PSE grid map in a new tab"><MapIcon size={18} aria-hidden="true"/>PSE Lines</a>}
         <a className="guide-link" href="#instructions" aria-haspopup="dialog" onClick={event=>{
             if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
             event.preventDefault()
@@ -499,6 +515,7 @@ export default function Home(){
           </form></>:match&&<div className="result">
             <div className="head"><h1><MapPin/>{locationLine(match)}</h1><button className="why" onClick={edit}><Pencil size={16}/>Edit details</button></div>
             <p>WA Legislative District {match.ld}{match.council?' · King County Council District '+match.council:''}</p>
+            {!offlineReview&&match.point&&mapKey&&<p><a className="text-link" href={mapUrl} target="_blank" rel="noopener noreferrer"><MapIcon size={16}/>View nearby feeders on PSE Lines</a></p>}
             <ServiceChoice match={match} day={day} service={service} change={value=>{setProfile({...profile,service:value});setMailRequest('')}}/>
             {!match.city&&<div className="badge">Unincorporated {match.county} County (no city council)</div>}
             {match.county==='King'&&!match.council&&<div className="missing"><p>We couldn’t confirm your King County Council district. <Resource href={councilURL}>Check your council contact</Resource> or retry the address lookup.</p></div>}
