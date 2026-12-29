@@ -5,7 +5,7 @@ import {execFile} from 'node:child_process'
 import {extname} from 'node:path'
 import site from './node-worker.mjs'
 
-const types={'.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'}
+const types={'.html':'text/html; charset=utf-8','.json':'application/json','.geojson':'application/geo+json','.png':'image/png','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'}
 const loopback='127.0.0.1'
 const server=createServer(async(req,res)=>{
   const host=loopback+':'+server.address().port
@@ -18,6 +18,15 @@ const server=createServer(async(req,res)=>{
   if(req.headers.host!==host||!req.url.startsWith('/')||req.url.startsWith('//'))return fail(403)
   try{
     const {pathname}=new URL(req.url,origin)
+    // Serve only the standalone map and its bundled files. Keep the hub policy unchanged.
+    if(req.method==='GET' && (pathname==='/pse-lines/' || /^\/pse-lines\/(?:assets\/(?:images\/)?|data\/)[a-z0-9_.-]+$/i.test(pathname))){
+      const path=pathname==='/pse-lines/'?'/pse-lines/index.html':pathname
+      const type=types[extname(path)]
+      if(!type||path.includes('..'))return fail(404)
+      res.setHeader('Content-Type',type)
+      res.setHeader('Content-Security-Policy',"connect-src 'self' https://services1.arcgis.com https://overpass-api.de https://overpass.private.coffee; frame-ancestors 'none'; form-action 'none'; base-uri 'none'")
+      return res.end(readFileSync(new URL('../dist/client'+path,import.meta.url)))
+    }
     let request
     if(req.method==='POST'&&['/api/lookup','/api/suggest'].includes(pathname)){
       if(req.headers.origin!==origin||!req.headers['content-type']?.startsWith('application/json'))return fail(403)

@@ -46,3 +46,6 @@ yarn-error.log*
 
 # Generated standalone review
 /WA-Power-Review*.html
+
+# Locally assembled standalone map dependencies
+/public/pse-lines/assets/

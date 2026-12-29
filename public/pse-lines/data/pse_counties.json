@@ -1,0 +1,212 @@
+[
+  {
+    "id": "whatcom",
+    "name": "Whatcom County",
+    "service": "Electric Only",
+    "keyHub": "Bellingham",
+    "bounds": [
+      [
+        48.64,
+        -122.76
+      ],
+      [
+        49,
+        -121.85
+      ]
+    ],
+    "center": [
+      48.79,
+      -122.42
+    ],
+    "zoom": 11
+  },
+  {
+    "id": "skagit",
+    "name": "Skagit County",
+    "service": "Electric Only",
+    "keyHub": "Burlington / Anacortes",
+    "bounds": [
+      [
+        48.29,
+        -122.7
+      ],
+      [
+        48.64,
+        -121.75
+      ]
+    ],
+    "center": [
+      48.47,
+      -122.33
+    ],
+    "zoom": 11
+  },
+  {
+    "id": "island",
+    "name": "Island County",
+    "service": "Electric Only",
+    "keyHub": "Whidbey / Oak Harbor",
+    "bounds": [
+      [
+        47.9,
+        -122.78
+      ],
+      [
+        48.4,
+        -122.36
+      ]
+    ],
+    "center": [
+      48.2,
+      -122.6
+    ],
+    "zoom": 11
+  },
+  {
+    "id": "snohomish",
+    "name": "Snohomish County",
+    "service": "Natural Gas Only",
+    "keyHub": "Everett / Lynnwood (Gas)",
+    "bounds": [
+      [
+        47.78,
+        -122.42
+      ],
+      [
+        48.29,
+        -121.7
+      ]
+    ],
+    "center": [
+      48.03,
+      -122.08
+    ],
+    "zoom": 10
+  },
+  {
+    "id": "kitsap",
+    "name": "Kitsap County",
+    "service": "Electric Only",
+    "keyHub": "Bremerton / Bainbridge",
+    "bounds": [
+      [
+        47.43,
+        -122.87
+      ],
+      [
+        47.93,
+        -122.46
+      ]
+    ],
+    "center": [
+      47.62,
+      -122.64
+    ],
+    "zoom": 11
+  },
+  {
+    "id": "king",
+    "name": "King County",
+    "service": "Electric + Natural Gas",
+    "keyHub": "Eastside / Bellevue / Kent",
+    "bounds": [
+      [
+        47.18,
+        -122.52
+      ],
+      [
+        47.78,
+        -121.65
+      ]
+    ],
+    "center": [
+      47.55,
+      -122.1
+    ],
+    "zoom": 11
+  },
+  {
+    "id": "pierce",
+    "name": "Pierce County",
+    "service": "Electric + Natural Gas",
+    "keyHub": "Puyallup / Sumner / Orting",
+    "bounds": [
+      [
+        46.78,
+        -122.68
+      ],
+      [
+        47.34,
+        -121.85
+      ]
+    ],
+    "center": [
+      47.14,
+      -122.28
+    ],
+    "zoom": 11
+  },
+  {
+    "id": "thurston",
+    "name": "Thurston County",
+    "service": "Electric + Natural Gas",
+    "keyHub": "Olympia / Lacey / Tumwater",
+    "bounds": [
+      [
+        46.77,
+        -123.18
+      ],
+      [
+        47.15,
+        -122.44
+      ]
+    ],
+    "center": [
+      47,
+      -122.88
+    ],
+    "zoom": 11
+  },
+  {
+    "id": "kittitas",
+    "name": "Kittitas County",
+    "service": "Electric + Natural Gas",
+    "keyHub": "Ellensburg / Cle Elum",
+    "bounds": [
+      [
+        46.74,
+        -121.2
+      ],
+      [
+        47.5,
+        -120.25
+      ]
+    ],
+    "center": [
+      47.1,
+      -120.75
+    ],
+    "zoom": 10
+  },
+  {
+    "id": "lewis",
+    "name": "Lewis County",
+    "service": "Natural Gas Only",
+    "keyHub": "Centralia / Chehalis (Gas)",
+    "bounds": [
+      [
+        46.39,
+        -123.12
+      ],
+      [
+        46.79,
+        -122.1
+      ]
+    ],
+    "center": [
+      46.63,
+      -122.75
+    ],
+    "zoom": 10
+  }
+]

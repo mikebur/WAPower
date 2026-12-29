@@ -34,6 +34,20 @@ assert.equal((await counts({ method: 'POST', headers, body: '{}' })).status, 400
 assert.equal((await counts({ method: 'POST', headers })).status, 503)
 assert.doesNotMatch(html,/class="compare"|Shareholders fund rising storm payments|Flat \$50 for qualifying 120-hour outages/)
 assert.match(html,/Instructions/)
+assert.match(html,/<header[^>]*>[\s\S]*?<a [^>]*href="\/pse-lines\/"[^>]*>[\s\S]*?PSE Lines<\/a>[\s\S]*?<\/header>/)
+const mapRoot = 'dist/client/pse-lines/'
+const mapPage = readFileSync(mapRoot + 'index.html', 'utf8')
+for (const [,path] of mapPage.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)) {
+  assert.ok(existsSync(mapRoot + path), 'Missing map dependency ' + path)
+}
+for (const name of ['pse_counties.json','verified_substations.json','verified_substations.geojson']) {
+  assert.deepEqual(readFileSync(mapRoot + 'data/' + name), readFileSync('public/pse-lines/data/' + name))
+}
+assert.equal(mapPage.match(/type="checkbox"/g).length, 8)
+assert.deepEqual([...mapPage.matchAll(/map\.createPane\('([^']+)'\)\.style\.zIndex = (\d+)/g)].map(m=>[m[1],Number(m[2])]), [
+  ['refLabelsPane',250], ['countiesPane',350], ['hifldPane',410], ['osmTxPane',420],
+  ['osmFeederPane',430], ['osmSubPane',440], ['customPane',460], ['pinsPane',500],
+])
 assert.match(html,/5\s*(?:<!-- -->\s*)?(?:of|Actions)|of (?:<!-- -->)?5/i)
 assert.doesNotMatch(html,/Choose districts|Internet required|WA legislative district/i)
 assert.match(html,/role="combobox"/)

@@ -600,18 +600,20 @@ dialog:has(.recipient-pane){width:min(1090px,94%)}
 .privacy-details .check{margin:10px 0;color:var(--ink);font-weight:600}
 @media(max-width:680px){.street-options{width:100%}}
 
-/* Keep the guide in the masthead independently of the collapsible navigation. */
+/* Keep both links accessible outside the collapsed menu. */
+.header-links{display:flex;gap:8px;flex:none}
+@media(max-width:1500px){.mast nav span{display:none}}
 .guide-link,.menu-button{flex:none}
 .menu-button{width:44px}
 .mast nav.open{gap:10px}
 .mast nav.open button{min-height:44px;flex:1;padding-inline:8px}
-@media(max-width:1310px){.enlarged .guide-link{margin-left:auto}.enlarged .mast .reading{margin-left:0}}
-@media(max-width:1190px){.guide-link{margin-left:auto}.mast .reading{margin-left:0}}
+@media(max-width:1310px){.enlarged .header-links{margin-left:auto}.enlarged .mast .reading{margin-left:0}}
+@media(max-width:1190px){.header-links{margin-left:auto}.mast .reading{margin-left:0}}
 @media(max-width:1060px){
   .mast{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px}
-  .mast .brand,.mast .guide-link{grid-row:1;grid-column:1/-1}
-  .mast .brand{justify-self:start;max-width:calc(100% - 9.1rem)}
-  .mast .guide-link{justify-self:end}
+  .mast .brand,.mast .header-links{grid-row:1;grid-column:1/-1}
+  .mast .brand{justify-self:start;max-width:calc(100% - 18rem)}
+  .mast .header-links{justify-self:end}
   .mast .reading,.mast .share,.mast .menu-button{grid-row:2;order:initial;margin:0}
   .mast .reading{width:100%;min-width:0;justify-content:space-between}
   .mast nav.open{grid-column:1/-1;grid-row:3}
@@ -837,4 +839,12 @@ dialog:has(.recipient-pane){width:min(1090px,94%)}
 @media(max-width:380px){
   .steps button{font-size:.7rem}
   .enlarged .steps button{font-size:.65rem}
+}
+
+@media(max-width:760px){
+  .mast .brand,.enlarged .mast .brand{max-width:100%;justify-self:center}
+  .mast .header-links{grid-row:2;justify-self:stretch;margin:0}
+  .mast .header-links .guide-link{flex:1;padding-inline:4px}
+  .mast .reading,.mast .share,.mast .menu-button{grid-row:3}
+  .mast nav.open{grid-row:4}
 }

@@ -6,6 +6,16 @@ Washington residents can find their elected officials and prepare emails about P
 
 This independent civic tool works without an account. **You review, edit and send each message yourself.** The site cannot send email or confirm delivery.
 
+## Explore PSE Lines
+
+Choose **PSE Lines** in the header to open the [grid map](public/pse-lines/index.html) in a new tab without losing a draft. Use **Territory** to jump to a county or substation. Under **Layers**, switch between Esri Light Gray, Topo and Satellite or show all utilities in the HIFLD filter. Zoom to level 10 or closer for automatic local feeder and cable scans. **Scan View** retries the current area.
+
+The ten county boxes are approximate. OpenStreetMap coverage varies, and mapped lines can belong to other utilities. The map cannot establish which circuit serves a specific address. **Import** accepts GeoJSON, JSON and CSV locally. **Data Note** explains how to request PSE’s Hosting Capacity Heat Map.
+
+Map requests to Esri, ArcGIS and Overpass can reveal the area in view, including after fitting an imported layer. The hub passes no form information to the map. The offline export omits this online feature.
+
+To preview, use `npm run dev` or `npm run build` followed by `npm start`, then open `/pse-lines/`. The build creates the local map styles and copies Leaflet and Lucide from the locked packages. Edit the [directory data](public/pse-lines/data/) and HTML in source, then restart the preview to rebuild the styles.
+
 ## Choose who to contact
 
 | Action | Recipient | What to ask for |
