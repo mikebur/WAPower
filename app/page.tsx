@@ -1,7 +1,7 @@
 'use client'
 import {useEffect,useId,useRef,useState} from 'react'
 import type {FormEvent,ReactNode} from 'react'
-import {BookOpen,Share2,Power,Leaf,Zap,ArrowRight,Menu,MapPin,ChevronRight,ChevronDown,FileText,Landmark,Building2,ShieldCheck,Check,CheckCircle2,Mail,Copy,X,LoaderCircle,MessageSquareText,Construction,Phone,AlertCircle,Pencil,MailOpen,Scale,Search,CalendarDays,Contrast,ContactRound,ListChecks} from 'lucide-react'
+import {Map as MapIcon,BookOpen,Share2,Power,Leaf,Zap,ArrowRight,Menu,MapPin,ChevronRight,ChevronDown,FileText,Landmark,Building2,ShieldCheck,Check,CheckCircle2,Mail,Copy,X,LoaderCircle,MessageSquareText,Construction,Phone,AlertCircle,Pencil,MailOpen,Scale,Search,CalendarDays,Contrast,ContactRound,ListChecks} from 'lucide-react'
 import type {Match} from '../lib/lookup'
 import {addressReady,findOfficials,senderForDrafts} from '../lib/client-lookup'
 import {serviceMap,serviceNote,serviceOptions,matchesServiceMap,region,energySources,hasName,publicSources,pbrURL,topics,councilURL,districtsURL,utcURL,emptyProfile,draft,contacts,includesOutageDetails,impactLabels,mailLink,toolShare,subjectLine,tones,locationLine} from '../lib/messages'
@@ -146,6 +146,9 @@ function PrivacyDetails({suggest,setSuggest}:{suggest:boolean,setSuggest:(value:
     <section><h3>What stays in your browser?</h3>
       <p>The app writes your drafts here. It never uploads your name, reply details, outage story or edits to look up officials. It saves the numbers of completed checklist items in this browser.</p>
     </section>
+    {!offlineReview&&<section><h3>What does PSE Lines share?</h3>
+      <p>The map opens in a separate tab. It requests data from Esri and Overpass for the area you view, including areas shown after importing a file. The file stays in your browser. The hub doesn’t pass your address, name or drafts to the map.</p>
+    </section>}
     {!offlineReview&&<section><h3>How do the footer counts work?</h3>
       <p>The site stores two totals. It counts first visits when a browser has no “counted” flag for this site. Every browser saves the same flag. Clearing site data, private browsing or switching devices can count you again. Shared browsers count once. Browsers that block storage may be missed.</p>
       <p>Each complete address submitted through Find My Officials counts, even if you repeat a search or get no match. Typing and suggestions don’t count. The counters store no addresses, names, IP addresses or visitor IDs.</p>
@@ -445,13 +448,16 @@ export default function Home(){
         <button onClick={()=>{setNavigation(false);focusSection('plan')}}>Take Action</button>
         <button onClick={()=>{setNavigation(false);showFacts(true)}}>UK vs WA<span> Comparison</span></button>
       </nav>
-      <a className="guide-link" href="#instructions" aria-haspopup="dialog" onClick={event=>{
-          if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
-          event.preventDefault()
-          event.currentTarget.focus({preventScroll:true})
-          setNavigation(false)
-          setInstructions(true)
-      }}><BookOpen size={18} aria-hidden="true"/>Instructions</a>
+      <div className="header-links">
+        {!offlineReview&&<a className="guide-link" href="/pse-lines/" target="_blank" rel="noopener noreferrer" title="Open the PSE grid map in a new tab"><MapIcon size={18} aria-hidden="true"/>PSE Lines</a>}
+        <a className="guide-link" href="#instructions" aria-haspopup="dialog" onClick={event=>{
+            if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+            event.preventDefault()
+            event.currentTarget.focus({preventScroll:true})
+            setNavigation(false)
+            setInstructions(true)
+        }}><BookOpen size={18} aria-hidden="true"/>Instructions</a>
+      </div>
       <div className="reading" role="group" aria-label="Reading preferences">
         <div className="size-buttons">{['A−','A','A+'].map((label,index)=>
           <button key={label} aria-label={['Smaller text','Default text size','Larger text'][index]} aria-pressed={fontSize===index} onClick={()=>setFontSize(index)}>{label}</button>
