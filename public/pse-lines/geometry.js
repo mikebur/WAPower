@@ -75,3 +75,14 @@ export function circuits(rows, query) {
   }
   return rows.filter((r) => rank(r) < 3).sort((a, b) => rank(a) - rank(b))
 }
+
+// Increase the bounding window until it contains a measured hit. This avoids
+// scanning every segment for typical searches and still handles rural addresses.
+export function nearest(rows, point) {
+  if (!rows?.length) return null
+  for (const radius of [500, 2000, 8000, 32000, Infinity]) {
+    const first = nearby(rows, point, radius)[0]
+    if (first && Number.isFinite(first.meters)) return first
+  }
+  return null
+}

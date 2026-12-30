@@ -19,7 +19,7 @@ const server=createServer(async(req,res)=>{
   try{
     const {pathname}=new URL(req.url,origin)
     // Serve only the standalone map and its bundled files. Keep the hub policy unchanged.
-    if(req.method==='GET' && (pathname==='/pse-lines/' || /^\/pse-lines\/(?:grid\.css|(?:grid|geometry)\.js|coverage\.json|live\.html)$/.test(pathname) ||
+    if(req.method==='GET' && (pathname==='/pse-lines/' || /^\/pse-lines\/(?:grid\.css|(?:grid|geometry|address)\.js|coverage\.json|live\.html)$/.test(pathname) ||
       /^\/data\/pse-infrastructure\/(?:manifest\.json|[a-z0-9_]+\.\d+\.geojson\.gz)$/.test(pathname) || /^\/pse-lines\/(?:assets\/(?:images\/)?|data\/)[a-z0-9_.-]+$/i.test(pathname))){
       const path=pathname==='/pse-lines/'?'/pse-lines/index.html':pathname
       const type=types[extname(path)]
@@ -29,7 +29,7 @@ const server=createServer(async(req,res)=>{
       return res.end(readFileSync(new URL('../dist/client'+path,import.meta.url)))
     }
     let request
-    if(req.method==='POST'&&['/api/lookup','/api/suggest'].includes(pathname)){
+    if(req.method==='POST'&&['/api/lookup','/api/map-lookup','/api/suggest'].includes(pathname)){
       if(req.headers.origin!==origin||!req.headers['content-type']?.startsWith('application/json'))return fail(403)
       const chunks=[]
       let size=0

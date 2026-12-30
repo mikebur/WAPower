@@ -115,7 +115,7 @@ async function getMembers({ld,boundaryYear}:Geo,fetcher:Fetcher,now:Date):Promis
   }
 }
 
-export function readCensus(raw:string,expectedZip?:string):Geo|null{
+function censusLocation(raw:string,expectedZip?:string){
   const matches=JSON.parse(raw)?.result?.addressMatches
   if(!Array.isArray(matches)||matches.length!==1)return null
   const hit=matches[0], data=hit.geographies
@@ -124,6 +124,14 @@ export function readCensus(raw:string,expectedZip?:string):Geo|null{
   if(data?.Counties?.length!==1||!countyRow || (countyRow.STATE && String(countyRow.STATE)!=='53') || (hit.addressComponents?.state && hit.addressComponents.state!=='WA'))return null
   const {x,y}=hit.coordinates||{}
   if(!Number.isFinite(x)||!Number.isFinite(y)||x < -125||x > -116.8||y<45.5||y>49.1)return null
+  const county=text(countyRow.NAME).replace(/ County$/i,'')
+  return county?{county,x,y,data}:null
+}
+
+export function readCensus(raw:string,expectedZip?:string):Geo|null{
+  const location=censusLocation(raw,expectedZip)
+  if(!location)return null
+  const {county,x,y,data}=location
   const districtLayer=(side:'Upper'|'Lower')=>{
     const pattern=new RegExp('^(\\d{4}) State Legislative Districts?\\s*[-(]\\s*'+side+'\\b','i')
     const layers=Object.keys(data).filter(k=>pattern.test(k))
@@ -135,8 +143,7 @@ export function readCensus(raw:string,expectedZip?:string):Geo|null{
   }
   const upper=districtLayer('Upper'),lower=districtLayer('Lower')
   const ld=upper?.code??lower?.code
-  const county=text(countyRow.NAME).replace(/ County$/i,'')
-  if(!ld||!county||((data['Incorporated Places']?.length??0)>1))return null
+  if(!ld||((data['Incorporated Places']?.length??0)>1))return null
   const city=text(data['Incorporated Places']?.[0]?.NAME).replace(/ (city|town)$/i,'')
   const boundaryYear=upper&&lower&&upper.year===lower.year&&upper.code===lower.code?upper.year:undefined
   return {county,city,ld,x,y,boundaryYear}
@@ -152,7 +159,8 @@ async function kingDistrict(geo:Geo,fetcher:Fetcher){
 }
 
 const json=(data:object,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}})
-export async function lookupRequest(req:Request,fetcher:Fetcher=fetch,now:Date=new Date(),onSubmission?:()=>Promise<unknown>){
+// Validate and geocode once. Map searches need no district or roster data.
+async function geocode<T>(req:Request,fetcher:Fetcher,parse:(raw:string,zip:string)=>T|null,onSubmission?:()=>Promise<unknown>):Promise<Response|T>{
   if(!req.headers.get('content-type')?.includes('application/json'))return json({error:'Use a JSON request.'},415)
   if(Number(req.headers.get('content-length'))>4096)return json({error:'Please shorten your address.'},413)
   const raw=await req.text()
@@ -163,12 +171,24 @@ export async function lookupRequest(req:Request,fetcher:Fetcher=fetch,now:Date=n
   if(!street||street.length>125||!place||place.length>60||!/^98\d{3}$|^99[0-4]\d{2}$/.test(zip))return json({error:'Enter a street address, city and five-digit Washington ZIP code.'},400)
   // Count a validated submission even if the geocoder later finds no match.
   try{await onSubmission?.()}catch{/* A counter outage must never prevent lookup. */}
-  let geo:Geo|null
+  let geo:T|null
   try{
     const url='https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address='+encodeURIComponent(street+', '+place+', WA '+zip)+'&benchmark=Public_AR_Current&vintage=Current_Current&format=json'
-    geo=readCensus(await request(url,fetcher,8500),zip)
+    geo=parse(await request(url,fetcher,8500),zip)
   }catch{return json({error:'Address lookup requires an internet connection. Check your connection and try again.'},503)}
   if(!geo)return json({verifyDistrict:true,error:'We couldn’t match one Washington address. Check the street, city and ZIP code. Try the street address without an apartment or unit number.'},422)
+  return geo
+}
+
+export async function mapLookupRequest(req:Request,fetcher:Fetcher=fetch,onSubmission?:()=>Promise<unknown>){
+  const geo=await geocode(req,fetcher,censusLocation,onSubmission)
+  if(geo instanceof Response)return geo
+  return json({county:geo.county,point:{lat:geo.y,lng:geo.x}})
+}
+
+export async function lookupRequest(req:Request,fetcher:Fetcher=fetch,now:Date=new Date(),onSubmission?:()=>Promise<unknown>){
+  const geo=await geocode(req,fetcher,readCensus,onSubmission)
+  if(geo instanceof Response)return geo
   const {county,city,ld}=geo
   const [members,council]=await Promise.all([getMembers(geo,fetcher,now),county==='King'?kingDistrict(geo,fetcher):null])
   return json({county,city,ld,council,point:{lat:geo.y,lng:geo.x},boundaryYear:geo.boundaryYear,...members})

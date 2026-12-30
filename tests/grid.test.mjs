@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { gunzipSync } from 'node:zlib'
 import { readFileSync } from 'node:fs'
-import { indexFeature, contains, nearby, circuits } from '../public/pse-lines/geometry.js'
+import { indexFeature, contains, nearby, nearest, circuits } from '../public/pse-lines/geometry.js'
 
 const dir = 'public/data/pse-infrastructure/'
 const inventory = JSON.parse(readFileSync(dir + 'manifest.json', 'utf8'))
@@ -30,7 +30,15 @@ test('circuit search preserves ambiguous IDs and measures Redmond proximity', ()
   assert.equal(circuits(feeds, 'EBD').length, 147)
   assert.equal(circuits(feeds, 'red-23')[0].feature.properties.feeder_id, 'RED-23')
   assert.equal(new Set(feeds.map((r) => r.feature.properties.feeder_id)).size, 1133)
-  assert.ok(nearby(feeds, [-122.1314096, 47.6786344], 500).length)
+  const point = [-122.1314096, 47.6786344]
+  const feeder = nearest(feeds, point)
+  assert.equal(feeder.row.feature.properties.feeder_id, 'RED-25')
+  assert.equal(feeder.row.feature.properties.substation, 'REDMOND')
+  assert.ok(feeder.meters < 10)
+  const station = nearest(rows('06').map(indexFeature), point)
+  assert.equal(station.row.feature.properties.max_voltage_kv, '115 kV')
+  assert.ok(station.meters > 1200 && station.meters < 1400)
+  assert.equal(nearest([], point), null)
   assert.deepEqual(nearby(feeds, [-117.4, 47.66], 500), [])
 })
 test('shortest distance uses segment interiors and excludes polygon holes', () => {
@@ -45,6 +53,8 @@ test('shortest distance uses segment interiors and excludes polygon holes', () =
   })
   const [hit] = nearby([road], [-122.5, 48.001], 120)
   assert.equal(Math.round(hit.meters), 111)
+  assert.equal(Math.round(nearest([road], [-122.5, 48.01]).meters), 1112)
+  assert.equal(Math.round(nearest([road], [-122.5, 48.5]).meters), 55600)
   const polygon = {
     type: 'MultiPolygon',
     coordinates: [
