@@ -1,7 +1,7 @@
 'use client'
 import {useEffect,useId,useRef,useState} from 'react'
 import type {FormEvent,ReactNode} from 'react'
-import {Map as MapIcon,BookOpen,Share2,Power,Leaf,Zap,ArrowRight,Menu,MapPin,ChevronRight,ChevronDown,FileText,Landmark,Building2,ShieldCheck,Check,CheckCircle2,Mail,Copy,X,LoaderCircle,MessageSquareText,Construction,Phone,AlertCircle,Pencil,MailOpen,Scale,Search,CalendarDays,Contrast,ContactRound,ListChecks} from 'lucide-react'
+import {Map as MapIcon,BookOpen,Share2,Power,Leaf,Zap,ArrowRight,Menu,MapPin,ChevronRight,ChevronDown,FileText,Landmark,Building2,ShieldCheck,Check,CheckCircle2,Mail,Copy,X,LoaderCircle,MessageSquareText,Construction,Phone,AlertCircle,Pencil,MailOpen,Scale,Search,CalendarDays,Archive,ContactRound,ListChecks} from 'lucide-react'
 import type {Match} from '../lib/lookup'
 import {addressReady,findOfficials,senderForDrafts} from '../lib/client-lookup'
 import {serviceMap,serviceNote,serviceOptions,matchesServiceMap,region,energySources,hasName,publicSources,pbrURL,topics,councilURL,districtsURL,utcURL,emptyProfile,draft,contacts,includesOutageDetails,impactLabels,mailLink,toolShare,subjectLine,tones,locationLine} from '../lib/messages'
@@ -11,6 +11,7 @@ import {dayInWA,dockets,docketState,displayDay,urls,reviewDates,registerSources}
 import Facts,{Resource} from './facts'
 
 import StreetInput from './StreetInput'
+import ReadingControls from './ReadingControls'
 import UsageCounters from './UsageCounters'
 const icons=[FileText,Scale,Landmark,Building2,Construction]
 const key='wa-power-actions-v1'
@@ -431,11 +432,6 @@ export default function Home(){
   },[mapKey,previousMatch,fontSize,contrast])
   const mapUrl=mapKey?'/pse-lines/#'+mapKey:'/pse-lines/'
   const [navigation,setNavigation]=useState(false)
-  useEffect(()=>{
-    const root=document.documentElement
-    root.style.fontSize=['93.75%','100%','118.75%'][fontSize]
-    return ()=>{root.style.removeProperty('font-size')}
-  },[fontSize])
   function closeInstructions(){
     setInstructions(false)
     if(window.location.hash==='#instructions'){
@@ -474,14 +470,7 @@ export default function Home(){
             setInstructions(true)
         }}><BookOpen size={18} aria-hidden="true"/>Instructions</a>
       </div>
-      <div className="reading" role="group" aria-label="Reading preferences">
-        <div className="size-buttons">{['A−','A','A+'].map((label,index)=>
-          <button key={label} aria-label={['Smaller text','Default text size','Larger text'][index]} aria-pressed={fontSize===index} onClick={()=>setFontSize(index)}>{label}</button>
-        )}</div>
-        <button type="button" className="contrast-toggle" role="switch" aria-label="High Contrast" aria-checked={contrast} onClick={()=>setContrast(!contrast)}>
-          <Contrast size={18} aria-hidden="true"/><span className="contrast-label"><span>High </span>Contrast</span><span className="switch-track" aria-hidden="true"/>
-        </button>
-      </div>
+      <ReadingControls fontSize={fontSize} setFontSize={setFontSize} contrast={contrast} setContrast={setContrast}/>
       <button type="button" className="share" aria-label="Share this tool" aria-haspopup="dialog" onClick={()=>setShare(toolShare(window.location.origin))}><Share2 size={16}/><span>Share</span></button>
       <button className="menu-button" aria-controls="main-menu" aria-expanded={navigation} aria-label={navigation?'Close menu':'Open menu'} onClick={()=>setNavigation(!navigation)}>{navigation?<X/>:<Menu/>}</button>
     </header>
@@ -574,6 +563,7 @@ export default function Home(){
     <footer className="wrap glass">
       {!offlineReview&&<UsageCounters submissions={submissions}/>}
       <div className="footer-info"><span>WA Power Accountability Action Hub</span><span>Independent resident tool. Unaffiliated with PSE or any government agency.</span>{privacyLink('Privacy details')}</div>
+      {!offlineReview&&<a href="/ekc-pud-archive" className="archive-entry"><Archive size={17} aria-hidden="true"/> EKC-PUD Archive <ChevronRight size={15} aria-hidden="true"/></a>}
     </footer>
     {share&&<ShareDialog info={share} close={()=>setShare(null)}/>}
     {instructions&&<Sheet name="Instructions" close={closeInstructions}>

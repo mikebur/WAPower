@@ -848,3 +848,5 @@ dialog:has(.recipient-pane){width:min(1090px,94%)}
   .mast .reading,.mast .share,.mast .menu-button{grid-row:3}
   .mast nav.open{grid-row:4}
 }
+
+footer .archive-entry{display:flex;align-items:center;justify-content:center;gap:8px;padding-top:12px;margin-top:12px;border-top:1px solid var(--line);font-weight:650;font-size:.91rem;min-height:44px}

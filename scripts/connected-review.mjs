@@ -18,6 +18,10 @@ const server=createServer(async(req,res)=>{
   if(req.headers.host!==host||!req.url.startsWith('/')||req.url.startsWith('//'))return fail(403)
   try{
     const {pathname}=new URL(req.url,origin)
+    if (req.method === 'GET' && /^\/ekc-pud-archive\/(?:search\.json|pdfs\/[\w.-]+\.pdf)$/.test(pathname) && !pathname.includes('..')) {
+      res.setHeader('Content-Type', pathname.endsWith('.pdf') ? 'application/pdf' : 'application/json')
+      return res.end(readFileSync(new URL('../dist/client' + pathname, import.meta.url)))
+    }
     // Serve only the standalone map and its bundled files. Keep the hub policy unchanged.
     if(req.method==='GET' && (pathname==='/pse-lines/' || /^\/pse-lines\/(?:grid\.css|(?:grid|geometry|address)\.js|coverage\.json|live\.html)$/.test(pathname) ||
       /^\/data\/pse-infrastructure\/(?:manifest\.json|[a-z0-9_]+\.\d+\.geojson\.gz)$/.test(pathname) || /^\/pse-lines\/(?:assets\/(?:images\/)?|data\/)[a-z0-9_.-]+$/i.test(pathname))){
@@ -39,8 +43,8 @@ const server=createServer(async(req,res)=>{
         chunks.push(chunk)
       }
       request=new Request(origin+pathname,{method:'POST',headers:{'Content-Type':'application/json'},body:Buffer.concat(chunks)})
-    }else if(req.method==='GET'&&pathname==='/'){
-      request=new Request(origin+'/')
+    }else if(req.method==='GET'&&(pathname==='/'||/^\/ekc-pud-archive(?:\/[a-z0-9-]+)?\/?$/.test(pathname))){
+      request=new Request(origin+pathname)
     }else if(req.method==='GET'&&(/^\/_next\/static\/[a-z0-9_./-]+$/i.test(pathname)||['/favicon.svg','/cascades.webp','/rainier.webp'].includes(pathname))&&!pathname.includes('..')&&Object.hasOwn(types,extname(pathname))){
       const asset=readFileSync(new URL('../dist/client'+pathname,import.meta.url))
       res.setHeader('Content-Type',types[extname(pathname)])

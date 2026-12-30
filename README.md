@@ -6,6 +6,10 @@ Washington residents can find their elected officials and prepare emails about P
 
 This independent civic tool works without an account. **You review, edit and send each message yourself.** The site cannot send email or confirm delivery.
 
+## Read the East King County PUD archive
+
+Select **EKC-PUD Archive** at the very bottom of the homepage. Search 24 campaign pages and 12 PDF documents, or browse by topic. The [archive guide](docs/ekc-pud-archive.md) explains the historical sources, missing pages and how to rebuild the collection.
+
 ## Explore PSE Lines
 
 Choose **PSE Lines** in the header. The [map](public/pse-lines/index.html) opens in a separate tab so you keep your draft. Open **Layers** on a phone. Start with the electric service area and transmission lines, then switch on feeders, overhead lines, underground lines and vaults, easements, utility parcel candidates or substations. Use **Full area** to reset the view. Select a feature for its source and use **Next feature** where layers overlap.
