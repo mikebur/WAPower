@@ -2,7 +2,14 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { gunzipSync } from 'node:zlib'
 import { readFileSync } from 'node:fs'
-import { indexFeature, contains, nearby, nearest, circuits } from '../public/pse-lines/geometry.js'
+import {
+  indexFeature,
+  contains,
+  nearby,
+  nearestSections,
+  feederSources,
+  circuits,
+} from '../public/pse-lines/geometry.js'
 
 const dir = 'public/data/pse-infrastructure/'
 const inventory = JSON.parse(readFileSync(dir + 'manifest.json', 'utf8'))
@@ -31,15 +38,54 @@ test('circuit search preserves ambiguous IDs and measures Redmond proximity', ()
   assert.equal(circuits(feeds, 'red-23')[0].feature.properties.feeder_id, 'RED-23')
   assert.equal(new Set(feeds.map((r) => r.feature.properties.feeder_id)).size, 1133)
   const point = [-122.1314096, 47.6786344]
-  const feeder = nearest(feeds, point)
-  assert.equal(feeder.row.feature.properties.feeder_id, 'RED-25')
-  assert.equal(feeder.row.feature.properties.substation, 'REDMOND')
+  const [feeder] = feederSources(feeds, point)
+  assert.equal(feeder.id, 'RED-25')
+  assert.equal(feeder.station, 'REDMOND')
+  assert.equal(feeder.multiple, true)
   assert.ok(feeder.meters < 10)
-  const station = nearest(rows('06').map(indexFeature), point)
-  assert.equal(station.row.feature.properties.max_voltage_kv, '115 kV')
-  assert.ok(station.meters > 1200 && station.meters < 1400)
-  assert.equal(nearest([], point), null)
+  const sameId = circuits(feeds, feeder.id).filter((r) => r.feature.properties.feeder_id === feeder.id)
+  // Both RED-25 records meet at one end of the Sammamish section.
+  const junction = [-122.1349, 47.6785]
+  const onOther = [-122.1348, 47.6788]
+  for (const order of [sameId, [...sameId].reverse()]) {
+    assert.deepEqual(
+      feederSources(order, point).map((hit) => hit.station),
+      ['REDMOND'],
+    )
+    assert.deepEqual(
+      feederSources(order, junction).map((hit) => hit.station).sort(),
+      ['REDMOND', 'SAMMAMISH'],
+    )
+    assert.deepEqual(
+      feederSources(order, onOther).map((hit) => hit.station),
+      ['SAMMAMISH'],
+    )
+  }
+  assert.deepEqual(feederSources([], point), [])
   assert.deepEqual(nearby(feeds, [-117.4, 47.66], 500), [])
+})
+test('overlapping sections retain both sources and a missing station stays unknown', () => {
+  const line = (substation) =>
+    indexFeature({
+      properties: { feeder_id: 'TEST', substation },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [-123, 48],
+          [-122, 48],
+        ],
+      },
+    })
+  const point = [-122.5, 48]
+  const hits = feederSources([line('A'), line('B')], point)
+  assert.deepEqual(
+    hits.map((hit) => hit.station),
+    ['A', 'B'],
+  )
+  assert.ok(hits.every((hit) => hit.multiple))
+  const [missing] = feederSources([line(null)], point)
+  assert.equal(missing.station, null)
+  assert.equal(missing.multiple, false)
 })
 test('shortest distance uses segment interiors and excludes polygon holes', () => {
   const road = indexFeature({
@@ -53,8 +99,8 @@ test('shortest distance uses segment interiors and excludes polygon holes', () =
   })
   const [hit] = nearby([road], [-122.5, 48.001], 120)
   assert.equal(Math.round(hit.meters), 111)
-  assert.equal(Math.round(nearest([road], [-122.5, 48.01]).meters), 1112)
-  assert.equal(Math.round(nearest([road], [-122.5, 48.5]).meters), 55600)
+  assert.equal(Math.round(nearestSections([road], [-122.5, 48.01])[0].meters), 1112)
+  assert.equal(Math.round(nearestSections([road], [-122.5, 48.5])[0].meters), 55600)
   const polygon = {
     type: 'MultiPolygon',
     coordinates: [

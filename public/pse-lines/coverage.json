@@ -1,7 +1,7 @@
 [
   [
     "Service area & feeders",
-    "PSE’s Hosting Capacity Analysis covers eight electric counties and 13 planning regions. Its primary circuits do not say which sections run overhead or underground. A nearby circuit does not establish who supplies your address. Some feeder IDs occur more than once.",
+    "PSE’s Hosting Capacity Analysis covers eight electric counties and 13 planning regions. Its primary circuits do not say which sections run overhead or underground. The map uses the substation PSE lists for the closest feeder section. A feeder ID can appear with different substations. These planning records cannot confirm a building’s connection or live switching. The separate station layer shows locations only.",
     "PSE feeder data",
     "https://esri.pse.com/hosting/rest/services/Hosted/External_PSE_Public_HCA_Gen/FeatureServer/2"
   ],
