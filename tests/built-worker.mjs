@@ -36,6 +36,8 @@ assert.equal((await counts({ method: 'POST', headers })).status, 503)
 assert.doesNotMatch(html,/class="compare"|Shareholders fund rising storm payments|Flat \$50 for qualifying 120-hour outages/)
 assert.match(html,/Instructions/)
 assert.match(html,/<header[^>]*>[\s\S]*?<a [^>]*href="\/pse-lines\/"[^>]*>[\s\S]*?PSE Lines<\/a>[\s\S]*?<\/header>/)
+assert.match(html,/<footer[^>]*>[\s\S]*?href="\/ekc-pud-archive"[^>]*>[\s\S]*?EKC-PUD Archive[\s\S]*?<\/footer>/)
+await import("./ekc-built.mjs")
 const mapRoot = 'dist/client/pse-lines/'
 const mapPage = readFileSync(mapRoot + 'index.html', 'utf8')
 for (const [,path] of mapPage.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)) {

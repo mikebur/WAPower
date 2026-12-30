@@ -216,7 +216,7 @@ def main():
                        for i, n in enumerate(nodes) if n['type'] == 'heading'
                        for c in n['children'] if c['type'] == 'link' and c['attrs']['url'].startswith('/')}
             content = blocks(nodes, row['original_url'], anchors)
-            save(PUBLIC / 'pages' / (slug(key) + '.json'), content)
+            save(ROOT / 'data' / 'ekc-pages' / (slug(key) + '.json'), content)
             search[slug(key)] = ' '.join(flatten(content).split())
             entries.append(dict(**meta, slug=slug(key), title=title, group=group, words=row['word_count']))
     for key, row in pdfs.items():
