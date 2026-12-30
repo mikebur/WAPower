@@ -8,13 +8,24 @@ This independent civic tool works without an account. **You review, edit and sen
 
 ## Explore PSE Lines
 
-Choose **PSE Lines** in the header to open the [grid map](public/pse-lines/index.html) in a new tab without losing a draft. Use **Territory** to jump to a county or substation. Under **Layers**, switch between Esri Light Gray, Topo and Satellite or show all utilities in the HIFLD filter. Zoom to level 10 or closer for automatic local feeder and cable scans. **Scan View** retries the current area.
+Choose **PSE Lines** in the header. The [map](public/pse-lines/index.html) opens in a separate tab so you keep your draft. Open **Layers** on a phone. Start with the electric service area and transmission lines, then switch on feeders, overhead lines, underground lines and vaults, easements, utility parcel candidates or substations. Use **Full area** to reset the view. Select a feature for its source and use **Next feature** where layers overlap.
 
-The ten county boxes are approximate. OpenStreetMap coverage varies, and mapped lines can belong to other utilities. The map cannot establish which circuit serves a specific address. **Import** accepts GeoJSON, JSON and CSV locally. **Data Note** explains how to request PSE’s Hosting Capacity Heat Map.
+- **Download KML** saves one ZIP containing eight full-detail KML files for Google Earth. Unzip the archive and open the layers you want. The build generates it from the same filtered public data as the map. It includes both transmission groups and excludes lookup points and imported files.
+- **Transmission** starts with 765 PSE and King County franchise features. The second filter adds 88 orange BPA corridors. Interconnection does not prove PSE leases a line.
+- **Find a feeder** accepts a circuit ID, substation or planning region. Try `RED-23`, `Redmond` or `EBD`. Choose from the matches if there is more than one. The 1,190 records contain 1,133 distinct IDs.
+- **Find My Officials** centers a linked map at the lookup point. Open the map before or after a successful lookup and leave the hub open. The nearest mapped feeder within 500 m is a proximity result. Only the utility can confirm your circuit. Pierce County is the only source of countywide easement polygons in this bundle. Check recorded deeds and call 811 before digging.
+- **Data sources** explains the December 29, 2026 snapshot, coverage limits and original [GeoJSON and KMZ download](https://drive.google.com/file/d/1yX9cHpjpz0g90a-SF6TST1wpP44p__py/view?usp=drivesdk). The [optional statewide map](public/pse-lines/live.html) retains live HIFLD and OpenStreetMap layers, county and substation navigation, and local CSV or GeoJSON imports. That separate map contacts ArcGIS and Overpass.
 
-Map requests to Esri, ArcGIS and Overpass can reveal the area in view, including after fitting an imported layer. The hub passes no form information to the map. The offline export omits this online feature.
+**Privacy.** The lookup response has a private, no-store policy. A temporary same-origin BroadcastChannel pairs the hub and map via a random fragment cleared on opening. It carries coordinates, county and reading preferences in memory. The map keeps addresses and coordinates out of links, persistent storage and usage counters. Esri tile requests reveal the area in view. The standalone offline export omits online maps.
 
-To preview, use `npm run dev` or `npm run build` followed by `npm start`, then open `/pse-lines/`. The build creates the local map styles and copies Leaflet and Lucide from the locked packages. Edit the [directory data](public/pse-lines/data/) and HTML in source, then restart the preview to rebuild the styles.
+### Refresh the electric map
+
+The [manifest](public/data/pse-infrastructure/manifest.json) records source and retained counts and compressed part sizes. The default pair totals 253,520 bytes. Other layers load on demand, except that centering a lookup also reads feeders and easements. Modern browsers need DecompressionStream for gzip and BroadcastChannel for lookup synchronization. Unavailable layers can be retried independently.
+
+1. Unpack the source bundle outside the repository. Compare its manifest and `DATA_SOURCES_AND_GAPS.md` with the [coverage drawer](public/pse-lines/coverage.json). Update links, counts and caveats for the new snapshot.
+2. Run `node scripts/import-grid.mjs /path/to/unpacked-bundle` against the directory containing `manifest.json` and `geojson/`. Review the diff and remove any stale parts absent from the new manifest. The importer preserves coordinates, keeps selected public fields and writes gzip GeoJSON parts. Use the original GeoJSON, since the My Maps export groups features and shortens some branches.
+3. Check ownership labels. The parcel layer keeps 739 of 1,138 records with explicit PSE, Puget Sound Energy or Puget Power names. This conservative filter excludes 399 blank, ambiguous or unrelated labels, including some potentially valid King County sites. It normalizes the owner field. Parcel matches alone cannot prove ownership or easements. The easement file contains 1,308 Pierce polygons and two rights-of-way. Its actual records take precedence over the higher Pierce count in the source notes.
+4. Update [map checks](tests/grid.test.mjs) after inspecting the new records. Run the checks below and open `/pse-lines/` at phone and desktop widths. Verify the toggles, red and orange transmission counts, search, lookup, popup details, contrast and text sizes. Check the browser console and confirm switching a layer back on reuses the data. The build copies Leaflet and Lucide from the locked packages.
 
 ## Choose who to contact
 

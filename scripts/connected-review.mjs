@@ -5,7 +5,7 @@ import {execFile} from 'node:child_process'
 import {extname} from 'node:path'
 import site from './node-worker.mjs'
 
-const types={'.html':'text/html; charset=utf-8','.json':'application/json','.geojson':'application/geo+json','.png':'image/png','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'}
+const types={'.zip':'application/zip','.gz':'application/gzip','.html':'text/html; charset=utf-8','.json':'application/json','.geojson':'application/geo+json','.png':'image/png','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'}
 const loopback='127.0.0.1'
 const server=createServer(async(req,res)=>{
   const host=loopback+':'+server.address().port
@@ -19,7 +19,8 @@ const server=createServer(async(req,res)=>{
   try{
     const {pathname}=new URL(req.url,origin)
     // Serve only the standalone map and its bundled files. Keep the hub policy unchanged.
-    if(req.method==='GET' && (pathname==='/pse-lines/' || /^\/pse-lines\/(?:assets\/(?:images\/)?|data\/)[a-z0-9_.-]+$/i.test(pathname))){
+    if(req.method==='GET' && (pathname==='/pse-lines/' || /^\/pse-lines\/(?:grid\.css|(?:grid|geometry)\.js|coverage\.json|live\.html)$/.test(pathname) ||
+      /^\/data\/pse-infrastructure\/(?:manifest\.json|[a-z0-9_]+\.\d+\.geojson\.gz)$/.test(pathname) || /^\/pse-lines\/(?:assets\/(?:images\/)?|data\/)[a-z0-9_.-]+$/i.test(pathname))){
       const path=pathname==='/pse-lines/'?'/pse-lines/index.html':pathname
       const type=types[extname(path)]
       if(!type||path.includes('..'))return fail(404)

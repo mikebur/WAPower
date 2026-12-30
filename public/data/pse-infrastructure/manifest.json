@@ -1,0 +1,127 @@
+{
+  "generated_at": "2026-12-29T18:20:43Z",
+  "scope": "Puget Sound Energy (PSE) 8 Electric Service Counties (King, Pierce, Kitsap, Thurston, Whatcom, Skagit, Island, Kittitas)",
+  "crs": "EPSG:4326 (WGS84)",
+  "layers": [
+    {
+      "id": "00_pse_electric_service_area",
+      "original": 2,
+      "count": 2,
+      "parts": [
+        {
+          "file": "00_pse_electric_service_area.1.geojson.gz",
+          "bytes": 64127
+        }
+      ]
+    },
+    {
+      "id": "01_pse_hv_transmission_owned_leased",
+      "original": 853,
+      "count": 853,
+      "parts": [
+        {
+          "file": "01_pse_hv_transmission_owned_leased.1.geojson.gz",
+          "bytes": 189393
+        }
+      ]
+    },
+    {
+      "id": "02_pse_distribution_feeders",
+      "original": 1190,
+      "count": 1190,
+      "parts": [
+        {
+          "file": "02_pse_distribution_feeders.1.geojson.gz",
+          "bytes": 236009
+        },
+        {
+          "file": "02_pse_distribution_feeders.2.geojson.gz",
+          "bytes": 240121
+        },
+        {
+          "file": "02_pse_distribution_feeders.3.geojson.gz",
+          "bytes": 358547
+        },
+        {
+          "file": "02_pse_distribution_feeders.4.geojson.gz",
+          "bytes": 195438
+        },
+        {
+          "file": "02_pse_distribution_feeders.5.geojson.gz",
+          "bytes": 307872
+        },
+        {
+          "file": "02_pse_distribution_feeders.6.geojson.gz",
+          "bytes": 230640
+        },
+        {
+          "file": "02_pse_distribution_feeders.7.geojson.gz",
+          "bytes": 267243
+        }
+      ]
+    },
+    {
+      "id": "03_pse_residential_overhead_lines",
+      "original": 6202,
+      "count": 6202,
+      "parts": [
+        {
+          "file": "03_pse_residential_overhead_lines.1.geojson.gz",
+          "bytes": 264237
+        },
+        {
+          "file": "03_pse_residential_overhead_lines.2.geojson.gz",
+          "bytes": 236788
+        }
+      ]
+    },
+    {
+      "id": "04_pse_underground_lines_and_vaults",
+      "original": 7494,
+      "count": 7494,
+      "parts": [
+        {
+          "file": "04_pse_underground_lines_and_vaults.1.geojson.gz",
+          "bytes": 453148
+        },
+        {
+          "file": "04_pse_underground_lines_and_vaults.2.geojson.gz",
+          "bytes": 292135
+        }
+      ]
+    },
+    {
+      "id": "05a_pse_easements_and_row",
+      "original": 1310,
+      "count": 1310,
+      "parts": [
+        {
+          "file": "05a_pse_easements_and_row.1.geojson.gz",
+          "bytes": 133833
+        }
+      ]
+    },
+    {
+      "id": "05b_pse_owned_utility_parcels",
+      "original": 1138,
+      "count": 739,
+      "parts": [
+        {
+          "file": "05b_pse_owned_utility_parcels.1.geojson.gz",
+          "bytes": 95581
+        }
+      ]
+    },
+    {
+      "id": "06_pse_substations",
+      "original": 568,
+      "count": 568,
+      "parts": [
+        {
+          "file": "06_pse_substations.1.geojson.gz",
+          "bytes": 5762
+        }
+      ]
+    }
+  ]
+}
