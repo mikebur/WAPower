@@ -1,5 +1,5 @@
 import { setupAddressSearch } from './address.js'
-import { indexFeature, intersects, nearby, nearest, circuits } from './geometry.js'
+import { indexFeature, intersects, nearby, feederSources, circuits } from './geometry.js'
 
 const $ = (id) => document.getElementById(id)
 function element(tag, text) {
@@ -298,7 +298,7 @@ function describe(row) {
   const fields = element('dl')
   for (const [key, label] of Object.entries({
     feeder_id: 'Feeder',
-    substation: 'Substation',
+    substation: 'Feeder substation',
     region: 'Region',
     service_type: 'Service',
     line_name: 'Line',
@@ -343,7 +343,7 @@ map.on('click', ({ latlng }) => {
   }
   show()
 })
-function focusCircuit(row) {
+function focusCircuit(row, onReturn) {
   if (mobile.matches) expanded(false)
   if (selected) feeders.shown.get(selected)?.setStyle(style(feeders, selected))
   selected = row
@@ -351,7 +351,13 @@ function focusCircuit(row) {
   const bounds = L.latLngBounds([s, w], [n, e])
   map.fitBounds(bounds, { ...pad(), maxZoom: 16 })
   draw(feeders)
-  popup(bounds.getCenter(), describe(row))
+  const info = describe(row)
+  if (onReturn) {
+    const back = element('button', 'Back to lookup')
+    back.onclick = onReturn
+    info.append(back)
+  }
+  popup(bounds.getCenter(), info)
 }
 let searchVersion = 0
 $('query').oninput = () => {
@@ -436,21 +442,15 @@ async function locate({ lng, lat, county }) {
   const box = element('div')
   box.append(element('h3', 'Lookup point · ' + county + ' County'))
   const line = element('p', 'Checking nearby feeders…')
-  const station = element('p', 'Checking mapped substations…')
   const coverage = element('p', 'Checking coverage…')
-  const disclaimer = element('p', 'Distance alone cannot confirm what serves this address.')
+  const disclaimer = element('p', 'Only PSE can confirm your address’s connection and current power source.')
   const actions = element('div')
   actions.className = 'lookup-actions'
-  box.append(line, station, actions, disclaimer, coverage)
+  box.append(line, actions, disclaimer, coverage)
   const open = () => popup(pos, box)
   marker.on('click', open)
   const detail = open()
-  await Promise.all([
-    toggle(feeders, true),
-    toggle(subs, true),
-    load(area).catch(() => null),
-    load(easements).catch(() => null),
-  ])
+  await Promise.all([toggle(feeders, true), load(area).catch(() => null), load(easements).catch(() => null)])
   if (sequence !== ticket) return
   const point = [lng, lat]
   if (area.rows && !nearby(area.rows, point, 0).length) {
@@ -458,49 +458,41 @@ async function locate({ lng, lat, county }) {
       'Outside the mapped PSE electric service area. Nearby equipment may serve other utilities.'
     disclaimer.className = 'coverage-alert'
   }
-  const closest = nearest(feeders.rows, point)
-  if (closest) {
-    const p = closest.row.feature.properties
-    selected = closest.row
+  const sources = feederSources(feeders.rows, point)
+  if (sources.length === 1) {
+    selected = sources[0].row
     highlight(selected)
-    line.replaceChildren(
-      element('strong', 'Nearest mapped feeder · ' + p.feeder_id),
-      ' · ' + distanceText(closest.meters) + ' away. The feeder record lists ' + p.substation + ' substation.',
+    line.textContent =
+      'Nearest mapped feeder · ' + sources[0].id + ' · ' + distanceText(sources[0].meters) + ' away'
+  } else if (sources.length) {
+    line.textContent = 'Several feeder sections are equally close. PSE lists these connections.'
+  } else {
+    line.textContent = 'Feeder data unavailable. Retry with the location button.'
+  }
+  for (const { row, id, station, multiple } of sources) {
+    const card = element('div')
+    card.className = 'feeder-source'
+    const label = sources.length > 1 ? id + ' · ' : ''
+    card.append(
+      element('strong', label + (station ? station + ' substation' : 'Substation unavailable')),
+      element(
+        'small',
+        station
+          ? 'PSE’s listed source for this section of ' + id + '.'
+          : 'PSE lists no source for this section.',
+      ),
     )
-    const show = element('button', 'Show feeder')
+    if (multiple && station && sources.length === 1)
+      card.append(element('small', 'Other sections of ' + id + ' list a different substation.'))
+    const show = element('button', sources.length > 1 ? 'Show ' + id + ' section' : 'Show feeder')
     show.onclick = async () => {
       await toggle(feeders, true)
-      if (sequence === ticket && feeders.input.checked) focusCircuit(closest.row)
+      if (sequence === ticket && feeders.input.checked)
+        focusCircuit(row, () => sequence === ticket && locate(lookup))
     }
-    actions.append(show)
-  } else line.textContent = 'Feeder data unavailable. Retry with the location button.'
-  // A station point is independent of a circuit’s named source substation.
-  const closestStation = nearest(subs.rows, point)
-  if (closestStation) {
-    const row = closestStation.row
-    const p = row.feature.properties
-    const [x, y] = row.feature.geometry.coordinates
-    station.replaceChildren(
-      element('strong', 'Nearest mapped substation'),
-      ' · ' +
-        distanceText(closestStation.meters) +
-        ' away' +
-        (p.max_voltage_kv ? ' · ' + p.max_voltage_kv : '') +
-        '. Name unavailable.',
-    )
-    const show = element('button', 'Show substation')
-    show.onclick = async () => {
-      await toggle(subs, true)
-      if (sequence !== ticket || !subs.input.checked) return
-      map.setView([y, x], 16, { animate: false })
-      const info = describe(row)
-      const back = element('button', 'Back to lookup')
-      back.onclick = () => locate(lookup)
-      info.append(back)
-      popup([y, x], info)
-    }
-    actions.append(show)
-  } else station.textContent = 'Substation data unavailable. Retry with the location button.'
+    card.append(show)
+    actions.append(card)
+  }
   const records = easements.rows && nearby(easements.rows, [lng, lat], 0)
   const matches = records?.filter((hit) => hit.row.feature.properties.source.startsWith('Pierce County'))
   coverage.textContent =

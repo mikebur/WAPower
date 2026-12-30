@@ -78,11 +78,27 @@ export function circuits(rows, query) {
 
 // Increase the bounding window until it contains a measured hit. This avoids
 // scanning every segment for typical searches and still handles rural addresses.
-export function nearest(rows, point) {
-  if (!rows?.length) return null
+export function nearestSections(rows, point) {
+  if (!rows?.length) return []
   for (const radius of [500, 2000, 8000, 32000, Infinity]) {
-    const first = nearby(rows, point, radius)[0]
-    if (first && Number.isFinite(first.meters)) return first
+    const hits = nearby(rows, point, radius)
+    const distance = hits[0]?.meters
+    // Keep overlapping lines together, including ties at the search boundary.
+    if (!Number.isFinite(distance) || distance + 0.01 > radius) continue
+    return hits.filter((hit) => hit.meters <= distance + 0.01)
   }
-  return null
+  return []
+}
+
+// A feeder ID alone is not a key. PSE records a substation on each section.
+export function feederSources(rows, point) {
+  return nearestSections(rows, point).map(({ row, meters }) => {
+    const { feeder_id: id, substation } = row.feature.properties
+    const station = substation?.trim() || null
+    const multiple = rows.some(
+      ({ feature: { properties: p } }) =>
+        p.feeder_id === id && p.substation?.trim() && p.substation.trim() !== station,
+    )
+    return { row, meters, id, station, multiple }
+  })
 }
