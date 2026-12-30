@@ -147,11 +147,11 @@ function PrivacyDetails({suggest,setSuggest}:{suggest:boolean,setSuggest:(value:
       <p>The app writes your drafts here. It never uploads your name, reply details, outage story or edits to look up officials. It saves the numbers of completed checklist items in this browser.</p>
     </section>
     {!offlineReview&&<section><h3>What does PSE Lines share?</h3>
-      <p>PSE Lines opens in a separate tab. After a successful lookup the linked map centers on your location. Only the coordinates, county and display settings pass between tabs in memory. The map URL contains no address or coordinates. Esri receives tile requests for the area you view. The optional live map also contacts ArcGIS and Overpass. Imported files stay in your browser.</p>
+      <p>PSE Lines opens in a separate tab. Its Find address form has its own suggestions switch and sends your submitted address to the U.S. Census Bureau through this site. Map searches stay separate from your drafts. After a successful lookup the linked map centers on your location. Only the coordinates, county and display settings pass between tabs in memory. The map URL contains no address or coordinates. Esri receives tile requests for the area you view. The optional live map also contacts ArcGIS and Overpass. Imported files stay in your browser.</p>
     </section>}
     {!offlineReview&&<section><h3>How do the footer counts work?</h3>
       <p>The site stores two totals. It counts first visits when a browser has no “counted” flag for this site. Every browser saves the same flag. Clearing site data, private browsing or switching devices can count you again. Shared browsers count once. Browsers that block storage may be missed.</p>
-      <p>Each complete address submitted through Find My Officials counts, even if you repeat a search or get no match. Typing and suggestions don’t count. The counters store no addresses, names, IP addresses or visitor IDs.</p>
+      <p>Each complete address submitted through Find My Officials or Find address on PSE Lines counts, even if you repeat a search or get no match. Typing and suggestions don’t count. The counters store no addresses, names, IP addresses or visitor IDs.</p>
     </section>}
     <section><h3>{offlineReview?'How does this offline review work?':'What if I look up my address?'}</h3>
       {offlineReview?<p>This standalone file matches only the built-in public examples. No address leaves your device for lookup.</p>:<>

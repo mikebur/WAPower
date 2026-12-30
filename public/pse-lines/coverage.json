@@ -29,7 +29,7 @@
   ],
   [
     "Location & privacy",
-    "The hub shares the lookup point and county in memory with its linked map tab. Esri receives tile requests for the visible area. Infrastructure layers use local files. The optional live map also requests data from ArcGIS and Overpass."
+    "Find address uses optional Washington Department of Revenue street suggestions and sends your submitted address through WAPower to the U.S. Census Bureau. The site counts submissions without storing addresses. The hub shares the lookup point and county in memory with its linked map tab. Esri receives tile requests for the visible area. Infrastructure layers use local files. The optional live map also requests data from ArcGIS and Overpass."
   ],
   [
     "Original files",

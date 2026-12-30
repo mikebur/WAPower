@@ -1,4 +1,5 @@
-import { indexFeature, intersects, nearby, circuits } from './geometry.js'
+import { setupAddressSearch } from './address.js'
+import { indexFeature, intersects, nearby, nearest, circuits } from './geometry.js'
 
 const $ = (id) => document.getElementById(id)
 function element(tag, text) {
@@ -396,6 +397,10 @@ $('search').onsubmit = async (event) => {
 let marker,
   lookup,
   sequence = 0
+function distanceText(meters) {
+  return meters < 160 ? Math.round(meters / 0.3048) + ' ft' : (meters / 1609.344).toFixed(1) + ' mi'
+}
+
 async function locate({ lng, lat, county }) {
   if (
     !Number.isFinite(lng) ||
@@ -412,6 +417,7 @@ async function locate({ lng, lat, county }) {
   $('query').value = ''
   if (selected) feeders.shown.get(selected)?.setStyle(style(feeders, selected))
   selected = null
+  $('county').value = ''
   const pos = [lat, lng]
   lookup = { lng, lat, county }
   $('locate').hidden = false
@@ -430,28 +436,71 @@ async function locate({ lng, lat, county }) {
   const box = element('div')
   box.append(element('h3', 'Lookup point · ' + county + ' County'))
   const line = element('p', 'Checking nearby feeders…')
+  const station = element('p', 'Checking mapped substations…')
   const coverage = element('p', 'Checking coverage…')
-  box.append(line, coverage)
+  const disclaimer = element('p', 'Distance alone cannot confirm what serves this address.')
+  const actions = element('div')
+  actions.className = 'lookup-actions'
+  box.append(line, station, actions, disclaimer, coverage)
   const open = () => popup(pos, box)
   marker.on('click', open)
   const detail = open()
-  await Promise.all([toggle(feeders, true), load(easements).catch(() => null)])
+  await Promise.all([
+    toggle(feeders, true),
+    toggle(subs, true),
+    load(area).catch(() => null),
+    load(easements).catch(() => null),
+  ])
   if (sequence !== ticket) return
-  const closest = feeders.rows && nearby(feeders.rows, [lng, lat], 500)[0]
+  const point = [lng, lat]
+  if (area.rows && !nearby(area.rows, point, 0).length) {
+    disclaimer.textContent =
+      'Outside the mapped PSE electric service area. Nearby equipment may serve other utilities.'
+    disclaimer.className = 'coverage-alert'
+  }
+  const closest = nearest(feeders.rows, point)
   if (closest) {
     const p = closest.row.feature.properties
-    line.textContent =
-      'Nearest mapped feeder within 500 m · ' +
-      p.feeder_id +
+    selected = closest.row
+    highlight(selected)
+    line.replaceChildren(
+      element('strong', 'Nearest mapped feeder · ' + p.feeder_id),
+      ' · ' + distanceText(closest.meters) + ' away. The feeder record lists ' + p.substation + ' substation.',
+    )
+    const show = element('button', 'Show feeder')
+    show.onclick = async () => {
+      await toggle(feeders, true)
+      if (sequence === ticket && feeders.input.checked) focusCircuit(closest.row)
+    }
+    actions.append(show)
+  } else line.textContent = 'Feeder data unavailable. Retry with the location button.'
+  // A station point is independent of a circuit’s named source substation.
+  const closestStation = nearest(subs.rows, point)
+  if (closestStation) {
+    const row = closestStation.row
+    const p = row.feature.properties
+    const [x, y] = row.feature.geometry.coordinates
+    station.replaceChildren(
+      element('strong', 'Nearest mapped substation'),
       ' · ' +
-      p.substation +
-      ' substation · about ' +
-      Math.round(closest.meters) +
-      ' m away. Proximity cannot confirm your circuit.'
-  } else
-    line.textContent = feeders.rows
-      ? 'No mapped feeder within 500 m.'
-      : 'Feeder data unavailable. Retry with the location button.'
+        distanceText(closestStation.meters) +
+        ' away' +
+        (p.max_voltage_kv ? ' · ' + p.max_voltage_kv : '') +
+        '. Name unavailable.',
+    )
+    const show = element('button', 'Show substation')
+    show.onclick = async () => {
+      await toggle(subs, true)
+      if (sequence !== ticket || !subs.input.checked) return
+      map.setView([y, x], 16, { animate: false })
+      const info = describe(row)
+      const back = element('button', 'Back to lookup')
+      back.onclick = () => locate(lookup)
+      info.append(back)
+      popup([y, x], info)
+    }
+    actions.append(show)
+  } else station.textContent = 'Substation data unavailable. Retry with the location button.'
   const records = easements.rows && nearby(easements.rows, [lng, lat], 0)
   const matches = records?.filter((hit) => hit.row.feature.properties.source.startsWith('Pierce County'))
   coverage.textContent =
@@ -479,11 +528,15 @@ function connect() {
   const key = location.hash.slice(1)
   if (!/^[a-f0-9-]{36}$/.test(key) || !('BroadcastChannel' in window)) return
   history.replaceState(null, '', location.pathname)
+  let lastPoint
   const channel = new BroadcastChannel('pse-lines-' + key)
   channel.onmessage = ({ data }) => {
     if (data.type !== 'lookup') return
     preferences(data.size, data.contrast)
-    if (data.point && (lookup?.lat !== data.point.lat || lookup?.lng !== data.point.lng)) locate(data.point)
+    if (data.point && (lastPoint?.lat !== data.point.lat || lastPoint?.lng !== data.point.lng)) {
+      lastPoint = data.point
+      locate(data.point)
+    }
   }
   channel.postMessage('ready')
   window.addEventListener('pagehide', () => channel.close(), { once: true })
@@ -496,6 +549,7 @@ async function init() {
   }
   toggle(area, true)
   toggle(hv, true)
+  setupAddressSearch(locate)
   connect()
   const date = meta.generated_at.slice(0, 10)
   $('notes').append(element('p', 'Bundle date · ' + date + ' · ' + meta.scope))

@@ -44,13 +44,14 @@ for (const [,path] of mapPage.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)) {
 for (const name of ['pse_counties.json','verified_substations.json','verified_substations.geojson']) {
   assert.deepEqual(readFileSync(mapRoot + 'data/' + name), readFileSync('public/pse-lines/data/' + name))
 }
-for(const path of ['grid.css','grid.js','geometry.js','coverage.json','live.html']){
+for(const path of ['grid.css','grid.js','address.js','geometry.js','coverage.json','live.html']){
   assert.deepEqual(readFileSync(mapRoot+path),readFileSync('public/pse-lines/'+path))
 }
 const gridRoot='data/pse-infrastructure/'
 const inventory=JSON.parse(readFileSync('dist/client/'+gridRoot+'manifest.json','utf8'))
 assert.equal(inventory.layers.length,8)
-assert.match(mapPage, /href="\.\/assets\/pse-lines-kml\.zip" download/)
+assert.match(mapPage, /id="addressOpen"/)
+assert.match(mapPage, /href="\.\/assets\/pse-lines-kml\.zip"\s+download/)
 const archive=readFileSync(mapRoot+'assets/pse-lines-kml.zip')
 assert.ok(archive.length < 25*1024*1024)
 const kml=unzipSync(archive)
@@ -111,6 +112,12 @@ try{
     }
     throw new Error('Unexpected request')
   }
+  const point=await site.fetch(new Request(base+'/api/map-lookup',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({street:expected[0].street,city:'Redmond',zip:expected[0].zip})
+  }),{},{props:{},waitUntil(){}})
+  assert.equal(point.status,200)
+  assert.deepEqual(await point.json(),{county:'King',point:{lat:expected[0].coordinates.y,lng:expected[0].coordinates.x}})
   for (const row of expected){
     const res=await submit({street:row.street,city:'Redmond',zip:row.zip})
     assert.equal(res.status,200)

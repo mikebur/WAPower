@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {addressReady,findOfficials,lookupAddress,senderForDrafts,suggestStreet} from '../lib/client-lookup.ts'
 import {suggestRequest} from '../lib/suggestions.ts'
-import {lookupRequest,parseRoster,readCensus} from '../lib/lookup.ts'
+import {lookupRequest,mapLookupRequest,parseRoster,readCensus} from '../lib/lookup.ts'
 import {draft as generateDraft,contacts as resolveContacts,emptyProfile,mailLink,toolShare,subjectLine as generateSubject,topics,energySources,publicSources,serviceCounties,municipalities,serviceNote} from '../lib/messages.ts'
 import {urls} from '../lib/records.ts'
 import serving from '../data/previous.json' with {type:'json'}
@@ -25,6 +25,27 @@ function fixture(incorporated){
   else geographies['Census Designated Places']=[{NAME:'Union Hill-Novelty Hill CDP'}]
   return {result:{addressMatches:[{addressComponents:{state:'WA'},coordinates:incorporated?{x:-122.13140958844,y:47.678634408348}:{x:-122.062660606913,y:47.668609066466},geographies}]}}
 }
+test('map lookup only geocodes, counts valid submissions and needs no legislative data',async()=>{
+  const response=fixture(true)
+  const matches=response.result.addressMatches
+  matches[0].geographies={Counties:matches[0].geographies.Counties}
+  const hosts=[]
+  let count=0
+  const submit=value=>mapLookupRequest(post(value),async url=>{
+    hosts.push(new URL(url).hostname)
+    return Response.json(response)
+  },async()=>{count++})
+  const result=await submit(samples[0])
+  assert.equal(result.status,200)
+  assert.equal(result.headers.get('cache-control'),'private, no-store')
+  assert.deepEqual(await result.json(),{county:'King',point:{lat:47.678634408348,lng:-122.13140958844}})
+  assert.equal((await submit({...samples[0],zip:'12345'})).status,400)
+  assert.equal(count,1)
+  matches.push(matches[0])
+  assert.equal((await submit(samples[0])).status,422)
+  assert.equal(count,2)
+  assert.deepEqual(hosts,['geocoding.geo.census.gov','geocoding.geo.census.gov'])
+})
 const asOf=new Date('2026-12-27T18:00:00Z')
 // Reproduce these dated contact, filing and claim fixtures independent of the machine clock.
 const draft=(i,tone,p,m,energy,credits)=>generateDraft(i,tone,p,m,energy,credits,asOf)
