@@ -1,6 +1,7 @@
 // Run after the production build with "node tests/built-worker.mjs".
 import {readFileSync,existsSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
+import {unzipSync} from 'fflate'
 import site from '../scripts/node-worker.mjs'
 import next from '../data/districts.json' with {type:'json'}
 import serving from '../data/previous.json' with {type:'json'}
@@ -49,6 +50,18 @@ for(const path of ['grid.css','grid.js','geometry.js','coverage.json','live.html
 const gridRoot='data/pse-infrastructure/'
 const inventory=JSON.parse(readFileSync('dist/client/'+gridRoot+'manifest.json','utf8'))
 assert.equal(inventory.layers.length,8)
+assert.match(mapPage, /href="\.\/assets\/pse-lines-kml\.zip" download/)
+const archive=readFileSync(mapRoot+'assets/pse-lines-kml.zip')
+assert.ok(archive.length < 25*1024*1024)
+const kml=unzipSync(archive)
+assert.equal(Object.keys(kml).length,8)
+for(const {id,count} of inventory.layers){
+  const name=Object.keys(kml).find(key=>key.startsWith(id.split('_')[0]+'_') && key.endsWith('.kml'))
+  assert.ok(name,'Missing KML layer '+id)
+  const contents=Buffer.from(kml[name]).toString()
+  assert.equal(contents.match(/<Placemark>/g)?.length,count)
+  assert.doesNotMatch(contents,/<NetworkLink>|<script|<address>/i)
+}
 for(const layer of inventory.layers)for(const part of layer.parts){
   const bytes=readFileSync('dist/client/'+gridRoot+part.file)
   assert.equal(bytes.length,part.bytes)

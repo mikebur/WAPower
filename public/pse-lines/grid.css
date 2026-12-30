@@ -452,3 +452,49 @@ dd {
 .leaflet-container a.leaflet-popup-close-button {
   color: var(--ink);
 }
+.map-tools .kml {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.87rem;
+  min-height: 2.45rem;
+  padding: 0.4rem 0.65rem;
+  background: var(--green);
+  color: white;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  box-shadow:
+    inset 0 1px 1px #ffffff52,
+    0 2px 6px #122b3a22;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.kml svg {
+  width: 1rem;
+  height: 1rem;
+}
+.map-tools .kml:hover {
+  background: #034835;
+}
+@media (max-width: 540px) {
+  .kml .wide,
+  #fit svg {
+    display: none;
+  }
+  .map-tools {
+    gap: 0.25rem;
+  }
+  .map-tools button,
+  .map-tools .kml {
+    padding-inline: 0.4rem;
+  }
+}
+@media (max-width: 370px) {
+  #panelToggle svg {
+    display: none;
+  }
+  .map-tools button,
+  .map-tools .kml {
+    padding-inline: 0.25rem;
+  }
+}

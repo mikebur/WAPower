@@ -5,7 +5,7 @@ import {execFile} from 'node:child_process'
 import {extname} from 'node:path'
 import site from './node-worker.mjs'
 
-const types={'.gz':'application/gzip','.html':'text/html; charset=utf-8','.json':'application/json','.geojson':'application/geo+json','.png':'image/png','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'}
+const types={'.zip':'application/zip','.gz':'application/gzip','.html':'text/html; charset=utf-8','.json':'application/json','.geojson':'application/geo+json','.png':'image/png','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'}
 const loopback='127.0.0.1'
 const server=createServer(async(req,res)=>{
   const host=loopback+':'+server.address().port
