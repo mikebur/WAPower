@@ -142,11 +142,15 @@ export function hasName(name:string){
   return /\p{L}/u.test(name.trim())
 }
 
-function references(i:number,detailed:boolean,includeCredits:boolean,showRates:boolean,hasPerformanceClaim:boolean,king:boolean){
+function references(i:number,detailed:boolean,includeCredits:boolean,showRates:boolean,hasPerformanceClaim:boolean,king:boolean,includeMetrics:boolean){
   const r=publicSources
   const refs:string[]=[]
   if(i<2)refs.push('UTC guidance\n'+dockets[i].source)
-  if(i<3)refs.push('Washington reliability reporting\n'+urls.law)
+  refs.push('UTC staff reply, Dec 28, 2026 (WAPower summary)\n'+urls.staffSummary)
+  if(includeMetrics){
+    refs.push('UTC reporting notice, Dec 29, 2026 (U-210590, pp. 1–2)\n'+urls.metrics)
+    if(i<3)refs.push('Annual reliability rule (WAC 480-100-398)\n'+urls.law)
+  }
   if(i===0&&showRates){
     refs.push('PSE revised rate proposal, p. 8\n'+r.proposal)
     if(detailed)refs.push('WA Attorney General\n'+r.ag)
@@ -282,6 +286,9 @@ export function draft(i:number,tone:number,p:Profile,m:Match|null,includeCleanEn
   const route=i<2?docketState(dockets[i],now):null
   const showRates=day<reviewDates.rates.review&&route?.kind!=='final'&&route?.kind!=='check'
   const report=day<reviewDates.performance.review&&(i<3||localElectric)&&!(gas&&i===0)
+  // Gas-only rate and project requests concern gas service. The other
+  // actions address electric reliability regardless of the sender’s provider.
+  const includeMetrics=!(gas&&(i===0||i===4))
   const compare=credits&&day<reviewDates.credits.review&&(i===1||i===2)
   const note=outageNote(p)
   const greeting=[
@@ -335,6 +342,19 @@ export function draft(i:number,tone:number,p:Profile,m:Match|null,includeCleanEn
       'I think PSE should earn a higher return for shareholders only after the UTC verifies that you’ve met targets for fewer and shorter outages.')+
       ' Would your rates team agree to a lower return if PSE misses a target? Please tell me who would be responsible for the repairs and when they’d be due.'
   ][i]
+  // The filing instructions are historical. Avoid assuming a filing is complete
+  // or that the local provider is regulated by the Commission.
+  const followUp=[
+    'Which of those lines would PSE fix first?',
+    'Where can I find those lists? I’d like PSE to publish dates for maintenance and infrastructure upgrades on lines that keep appearing.',
+    'At the hearing, could you ask which lines keep appearing and why?',
+    'Could you ask our provider to share comparable local figures at that meeting?',
+    'Could you match each recurring problem to a repair and a completion date?'
+  ][i]
+  const reporting=includeMetrics?
+    'For April 2027, the UTC asked each electric utility it regulates to list the ten circuits with the most outages and the ten with the longest outages, both with and without major event days. '+followUp:''
+  const metricDetails=includeMetrics&&detailed?
+    'The notice calls for average minutes without power (SAIDI) and interruptions (SAIFI) per customer on each listed circuit, plus the number of years it appeared in the past five. It also asks for average and median outage lengths with and without planned outages, and separate minutes for public safety power shutoffs.':''
   const localWork='I’d like to compare the number and length of outages before and after each repair. If crews need to dig, coordinating permits with road repairs could save them from opening the same street twice.'
   const projectQuestion=localGas?'I’d like to know what gas customers will pay and how the work will help. Could you put me in touch with the person handling questions about electric outages?':
     localElectric?'I’d like to know how our area compares and what the repairs would cost customers.':
@@ -343,7 +363,7 @@ export function draft(i:number,tone:number,p:Profile,m:Match|null,includeCleanEn
   // Each office can answer a different question. Keep the short version focused on that answer.
   const main=[
     [result,rateQuestion],
-    [[result,'For the lines with the most outages, I’d like PSE to publish dates for maintenance and infrastructure upgrades.'].filter(Boolean).join(' ')],
+    [result],
     [[result,'Please hold a hearing when a utility misses a target so we can see what it spent and which repairs helped.'].filter(Boolean).join(' ')],
     [result,localWork],
     [[result,projectQuestion].filter(Boolean).join(' ')]
@@ -354,7 +374,7 @@ export function draft(i:number,tone:number,p:Profile,m:Match|null,includeCleanEn
     [(showRates?'PSE asked for a 10.8% return on equity. The Attorney General recommended 8.17%. ':'')+'Could you walk me through how the commission decides what shareholders should earn and how that affects a typical monthly bill?',
       gas?'For one gas project, I’d like to compare the original estimate with what PSE spent and what the commission allowed it to charge customers.':
         (report?'PSE missed its outage duration target each year from 2020 through 2025. ':'')+costComparison],
-    ['Under WAC 480-100-398, utilities report on reliability each year. Could the commission ask each utility to include costs and show results with and without major storms? If crews miss a deadline, customers deserve a new date and an explanation.',
+    ['How will the UTC use those filings alongside the annual reliability reports under WAC 480-100-398? Could you send me the workshop schedule for setting targets?',
       'Before approving more expensive work, the commission should compare options such as tree trimming and covered wire. Shareholders should cover avoidable overruns.'],
     ['At the hearing, I’d ask how many outage hours the utility expected to prevent and how many it saved. That would give people'+(m?' in District '+m.ld:'')+' a way to judge the cost on their bills.',costComparison],
     ['Could you tell me which agreement covers utility work on local roads? I’d appreciate a contact name and the date of the next meeting where residents can ask questions.',costComparison],
@@ -368,19 +388,19 @@ export function draft(i:number,tone:number,p:Profile,m:Match|null,includeCleanEn
     localGas?'A link to the project updates would help.':'I’d appreciate the name of someone I can follow up with.'
   ][i]
 
-  const fines=[
-    'PSE’s shareholders should pay regulatory fines in full. If customers pick up the tab, PSE has less reason to fix the problem.',
-    'Utility shareholders should pay regulatory fines in full so they have a reason to prevent repeat violations.',
-    'Please require utility shareholders to pay regulatory fines in full so customers don’t end up paying for violations.',
-    'Please urge the UTC to keep regulatory fines off our bills and have utility shareholders pay them in full.',
-    'Please explain how PSE keeps regulatory fines off customer bills so shareholders pay the full cost.'
+  const penalty='UTC staff confirmed that utilities cannot pass Commission penalties on to customers through rates. '+[
+    'Where can I see how the UTC checks that PSE’s shareholders absorb those costs?',
+    'When a utility misses a target, could the UTC show whether it imposed a penalty and what the penalty cost shareholders?',
+    'Could you ask the UTC to report the cost to shareholders and flag repeat violations?',
+    'When a regulated utility pays a penalty, please ask what it cost shareholders and what the utility did to prevent a repeat.',
+    'Could your rates team show how PSE records those costs so shareholders bear them?'
   ][i]
   const creditRequest=[
     'I’d also support automatic outage credits at shareholders’ expense, with larger credits for longer outages.',
-    'They should fund automatic outage credits too, with larger credits for longer outages.',
-    'I’d like them to fund automatic outage credits too. The longer someone goes without power, the more they should get back.',
+    'I’d like shareholders to fund automatic outage credits that increase with the length of the outage.',
+    'Would you also require shareholders to fund automatic outage credits? The longer someone goes without power, the more they should get back.',
     'I’d welcome your support for automatic outage credits at shareholders’ expense, with larger credits for longer outages.',
-    'I’d like shareholders to fund automatic outage credits too, with larger credits for longer outages.'
+    'I’d like shareholders to fund automatic outage credits, with larger credits for longer outages.'
   ][i]
   const comparison=compare?(i===1?'In Great Britain, Ofgem ties network earnings to reliability targets. Network shareholders fund larger storm payments for each six hours past the qualifying deadline. PSE offers eligible customers $50 under its 120-hour guarantee.':
     'PSE offers eligible customers $50 under its 120-hour guarantee. In Great Britain, network shareholders fund storm payments that rise every six hours past the qualifying deadline. Ofgem also ties network earnings to reliability targets.')+
@@ -390,11 +410,11 @@ export function draft(i:number,tone:number,p:Profile,m:Match|null,includeCleanEn
   const freshEnergy=day<reviewDates.energy.review&&route?.kind!=='final'
   return [
     greeting,personal&&note,intro,accountability,!personal&&note,...main,
-    ...(detailed?detail:[]),kingExample,
-    fines+(credits?' '+creditRequest:''),comparison,
+    reporting,metricDetails,...(detailed?detail:[]),kingExample,
+    penalty,credits&&creditRequest,comparison,
     includeCleanEnergy&&energyNote(i,detailed,gas,freshEnergy),
     personal&&personalReply,'Thank you,\n'+signature,
-    references(i,detailed,compare,showRates,report,!!kingExample),
+    references(i,detailed,compare,showRates,report,!!kingExample,includeMetrics),
     includeCleanEnergy&&energyReferences(i,detailed&&freshEnergy,gas)
   ].filter(Boolean).join('\n\n')
 }
@@ -429,9 +449,9 @@ export function subjectLine(i:number,tone:number,p:Profile,m:Match|null,energy=f
     'Can you explain the cost to customers?'
   ]
   const oversight=[
-    gas?'Keeping electric grid costs off gas bills':'Could you explain who pays PSE’s fines?',
-    'A question about utility fines and customer bills',
-    'Can you keep utility fines off our bills?',
+    gas?'Keeping electric grid costs off gas bills':'Which outage-prone circuits would PSE fix first?',
+    'Where can I find the worst-performing circuit lists?',
+    'Public reporting on utility penalties and repeat violations',
     'A question about utility work on local roads',
     'Could you put me in touch with the project lead?'
   ]

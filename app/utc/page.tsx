@@ -34,7 +34,7 @@ export default function UTC() {
             <a className="primary" href={notice} target="_blank" rel="noreferrer">Open PDF <ArrowUpRight size={17} /></a>
             <a className="guide-link" href={notice} download><Download size={17} /> Download</a>
           </div>
-          <small>3 pages · 387 KB · <a href="https://apiproxy.utc.wa.gov/cases/GetDocument?docID=670&amp;year=2021&amp;docketNumber=210590" target="_blank" rel="noreferrer">Original UTC filing</a></small>
+          <small>3 pages · 387 KB · <a href={urls.metrics} target="_blank" rel="noreferrer">Original UTC filing</a></small>
         </aside>
       </section>
       <div className="utc-columns">
@@ -50,7 +50,7 @@ export default function UTC() {
               <p>Utilities will also report how distributed energy resources support the grid and distinguish new enrollments from total participants, including counts for Named Communities and known low-income customers.</p>
             </details>
           </section>
-          <section className="glass">
+          <section className="glass" id="penalties">
             <p className="utc-label"><MessagesSquare size={18} /> UTC staff reply · Dec 28, 2026</p>
             <h2>Who pays a UTC penalty?</h2>
             <p>UTC staff said utilities cannot recover Commission penalties from customers through rates. The December notice changes reporting requirements. It does not impose a new penalty or create an outage credit.</p>
