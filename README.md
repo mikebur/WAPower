@@ -6,6 +6,12 @@ Washington residents can find their elected officials and prepare emails about P
 
 This independent civic tool works without an account. **You review, edit and send each message yourself.** The site cannot send email or confirm delivery.
 
+## Follow the UTC
+
+Open **UTC links and information** alongside the five actions. The [UTC section](app/utc/page.tsx) separates staff guidance from Commission notices and links to official filings and participation information. The [December 29, 2026 notice](public/utc/u-210590-2026-12-29.pdf) matches [document 670 in U-210590](https://apiproxy.utc.wa.gov/cases/GetDocument?docID=670&year=2021&docketNumber=210590). The heading and page 3 give the correct docket number. Page 2 transposes two digits.
+
+For new updates, keep personal correspondence private, date staff guidance and check each public PDF against the official docket. Update the release checks in `tests/built-worker.mjs` when adding a notice.
+
 ## Read the East King County PUD archive
 
 Select **EKC-PUD Archive** at the very bottom of the homepage. Search 24 campaign pages and 12 PDF documents, or browse by topic. The [archive guide](docs/ekc-pud-archive.md) explains the historical sources, missing pages and how to rebuild the collection.

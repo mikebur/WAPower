@@ -556,7 +556,14 @@ export default function Home(){
                 <label className="check"><input type="checkbox" checked={checked} onChange={()=>mark(j)} aria-label={'Mark '+topic.title+' as done'}/>{checked?'Done':'Mark as done'}</label>
               </div>
             </article>
-          })}</div>
+          })}
+          {!offlineReview&&<aside className="glass utc-entry" aria-labelledby="utc-heading">
+            <span className="step-label"><Landmark size={16}/>Commission updates</span>
+            <h2 id="utc-heading">UTC links and information</h2>
+            <p>What changed at the December 17, 2026 workshop? Read how utilities will report repeat outages and what UTC staff said about who pays penalties.</p>
+            <a className="guide-link" href="/utc" target="_blank" rel="noreferrer">Read the update and get the PDF <ArrowRight size={17}/></a>
+          </aside>}
+          </div>
           <button className="factbar glass" onClick={()=>showFacts()}><Zap size={20}/><strong>Why this matters</strong><span>Reliability plans, bills, outage credits and sources</span><ChevronRight size={18}/></button>
         </section>
     </main>
