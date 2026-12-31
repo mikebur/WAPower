@@ -18,6 +18,10 @@ const server=createServer(async(req,res)=>{
   if(req.headers.host!==host||!req.url.startsWith('/')||req.url.startsWith('//'))return fail(403)
   try{
     const {pathname}=new URL(req.url,origin)
+    if (req.method === 'GET' && pathname === '/utc/u-210590-2026-12-29.pdf') {
+      res.setHeader('Content-Type', 'application/pdf')
+      return res.end(readFileSync(new URL('../dist/client' + pathname, import.meta.url)))
+    }
     if (req.method === 'GET' && /^\/ekc-pud-archive\/(?:search\.json|pdfs\/[\w.-]+\.pdf)$/.test(pathname) && !pathname.includes('..')) {
       res.setHeader('Content-Type', pathname.endsWith('.pdf') ? 'application/pdf' : 'application/json')
       return res.end(readFileSync(new URL('../dist/client' + pathname, import.meta.url)))
@@ -43,7 +47,7 @@ const server=createServer(async(req,res)=>{
         chunks.push(chunk)
       }
       request=new Request(origin+pathname,{method:'POST',headers:{'Content-Type':'application/json'},body:Buffer.concat(chunks)})
-    }else if(req.method==='GET'&&(pathname==='/'||/^\/ekc-pud-archive(?:\/[a-z0-9-]+)?\/?$/.test(pathname))){
+    }else if(req.method==='GET'&&(pathname==='/'||pathname==='/utc'||/^\/ekc-pud-archive(?:\/[a-z0-9-]+)?\/?$/.test(pathname))){
       request=new Request(origin+pathname)
     }else if(req.method==='GET'&&(/^\/_next\/static\/[a-z0-9_./-]+$/i.test(pathname)||['/favicon.svg','/cascades.webp','/rainier.webp'].includes(pathname))&&!pathname.includes('..')&&Object.hasOwn(types,extname(pathname))){
       const asset=readFileSync(new URL('../dist/client'+pathname,import.meta.url))

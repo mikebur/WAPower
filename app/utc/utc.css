@@ -1,0 +1,73 @@
+.hub.utc {
+  --space: clamp(1.1rem, 2.35vw, 2rem);
+  --panel: rgb(247 252 253 / 89%);
+  overflow-wrap: anywhere;
+  padding-inline: clamp(12px, 3vw, 44px);
+}
+.utc.contrast { --panel: white }
+.utc > header, .utc > main {
+  max-width: 68rem;
+  margin: auto;
+}
+.utc > header, .utc > header a, .utc-label, .utc li a, .utc-actions {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.utc > header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: .7rem var(--space);
+  margin-bottom: var(--space);
+}
+.utc > header a, .utc li a {
+  font-weight: 630;
+  text-decoration: none;
+  min-height: 44px;
+}
+.utc a:hover { text-decoration: underline }
+.utc main, .utc-columns, .utc-columns > div, .utc-lead {
+  display: grid;
+  align-items: start;
+  gap: var(--space);
+}
+.utc section { padding: var(--space) }
+.utc-columns, .utc-lead { grid-template-columns: minmax(0, 1.55fr) minmax(19rem, 1fr) }
+.utc-lead { align-items: center }
+.utc h1 { font-size: clamp(2rem, 3.6vw, 3.2rem) }
+.utc h2 { font-size: 1.36rem }
+.utc p:not(.utc-label), .utc small, .utc details, .utc ul { margin-top: .9rem }
+.utc p:not(.utc-label) { line-height: 1.58 }
+.utc small { display: block; font-size: .91rem; color: var(--muted) }
+.utc-label, .utc-date { font-weight: 700; color: var(--deep) }
+.utc-label {
+  font-size: .86rem;
+  margin-bottom: .8rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.utc p.utc-date + p { margin-top: .15rem }
+.utc-lead aside {
+  padding: 1.2rem;
+  border-radius: 1rem;
+  border: 1px solid var(--edge);
+  box-shadow: var(--raise);
+  background: var(--ice);
+}
+.utc-actions { flex-wrap: wrap; margin-top: 1rem }
+.utc-actions a { flex: 1 0 auto; min-height: 46px; width: auto; font-size: .97rem; padding: .5rem .7rem }
+.utc ul { padding: 0; margin-bottom: 0; list-style: none }
+.utc li, .utc details { border-top: 1px solid var(--line) }
+.utc li a { justify-content: space-between; padding-block: .6rem }
+.utc summary { padding-top: 1rem; font-weight: 650; color: var(--forest) }
+@media (max-width: 54rem) {
+  .utc-columns, .utc-lead { grid-template-columns: minmax(0, 1fr) }
+  .utc > header { justify-content: center }
+}
+@media (max-width: 32rem) {
+  .utc .reading { gap: .3rem; padding: 3px }
+  .utc .contrast-toggle { display: flex; padding-inline: .4rem }
+  .utc .contrast-label { display: none }
+  .utc .contrast-toggle svg { display: block }
+  .utc-lead aside { padding: .9rem }
+}

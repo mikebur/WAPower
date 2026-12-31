@@ -1,4 +1,5 @@
 // Run after the production build with "node tests/built-worker.mjs".
+import {createHash} from 'node:crypto'
 import {readFileSync,existsSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
 import {unzipSync} from 'fflate'
@@ -37,6 +38,20 @@ assert.doesNotMatch(html,/class="compare"|Shareholders fund rising storm payment
 assert.match(html,/Instructions/)
 assert.match(html,/<header[^>]*>[\s\S]*?<a [^>]*href="\/pse-lines\/"[^>]*>[\s\S]*?PSE Lines<\/a>[\s\S]*?<\/header>/)
 assert.match(html,/<footer[^>]*>[\s\S]*?href="\/ekc-pud-archive"[^>]*>[\s\S]*?EKC-PUD Archive[\s\S]*?<\/footer>/)
+assert.match(html, /href="\/utc"[^>]*target="_blank"/)
+const utcPage = await site.fetch(new Request(base + '/utc'), {}, { props: {}, waitUntil() {} })
+assert.equal(utcPage.status, 200)
+const utc = (await utcPage.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+for (const phrase of ['U-210590', 'December 17, 2026', 'Dec 28, 2026', 'Dec 29, 2026', 'January 29, 2027', 'April 2027', '2028', '480-100-398']) {
+  assert.ok(utc.includes(phrase), phrase)
+}
+assert.doesNotMatch(utc, /<form\b|@gmail\.|@hotmail\.|\u2014/i)
+const notice = '/utc/u-210590-2026-12-29.pdf'
+assert.equal(utc.split('href="' + notice + '"').length, 3)
+assert.ok(utc.includes('href="' + notice + '" download'))
+assert.equal(createHash('sha256').update(readFileSync('dist/client' + notice)).digest('hex'),
+  'd9119d1bb5640753315ccfeddbbd2171e8758d277e13b07ac706d6b5084802ce')
+console.log('UTC page, December notice and public PDF checksum verified')
 await import("./ekc-built.mjs")
 const mapRoot = 'dist/client/pse-lines/'
 const mapPage = readFileSync(mapRoot + 'index.html', 'utf8')
