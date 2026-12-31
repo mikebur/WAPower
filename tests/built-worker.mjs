@@ -46,6 +46,8 @@ for (const phrase of ['U-210590', 'December 17, 2026', 'Dec 28, 2026', 'Dec 29, 
   assert.ok(utc.includes(phrase), phrase)
 }
 assert.doesNotMatch(utc, /<form\b|@gmail\.|@hotmail\.|\u2014/i)
+assert.match(utc, /id="penalties"/)
+assert.match(utc, /GetDocument\?docID=670&amp;year=2021&amp;docketNumber=210590/)
 const notice = '/utc/u-210590-2026-12-29.pdf'
 assert.equal(utc.split('href="' + notice + '"').length, 3)
 assert.ok(utc.includes('href="' + notice + '" download'))

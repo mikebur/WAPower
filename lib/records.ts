@@ -10,6 +10,8 @@ export const urls={
   rates:'https://www.utc.wa.gov/get-help-utility-or-transportation-service/submit-comment',
   orders:'https://www.utc.wa.gov/casedocket/2026/260005/orders',
   pbr:'https://www.utc.wa.gov/regulated-industries/utilities/energy/performance-based-regulation-pbr/timeline-and-participation',
+  metrics:'https://apiproxy.utc.wa.gov/cases/GetDocument?docID=670&year=2021&docketNumber=210590',
+  staffSummary:'https://wapower.hothousesoftware.com/utc#penalties',
   notices:'https://www.utc.wa.gov/casedocket/2021/210590/docsets',
   divisions:'https://www.utc.wa.gov/contact-us/commission-division',
   law:'https://app.leg.wa.gov/WAC/default.aspx?cite=480-100-398',

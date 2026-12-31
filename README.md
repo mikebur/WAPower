@@ -2,7 +2,7 @@
 
 [Project sources and recreation prompts](PROJECT-PROVENANCE.md) · [Maintenance guide](docs/maintenance.md) · [MIT license](LICENSE)
 
-Washington residents can find their elected officials and prepare emails about Puget Sound Energy (PSE) rates, outages and infrastructure. The drafts ask PSE to earn higher returns by meeting measurable reliability targets. They also ask shareholders to bear the cost of missed targets and fines.
+Washington residents can find their elected officials and prepare emails about Puget Sound Energy (PSE) rates, outages and infrastructure. The drafts ask PSE to earn higher returns by meeting measurable reliability targets. They cite UTC staff guidance that utilities cannot recover Commission penalties through customer rates. Electric reliability requests draw on the December 2026 reporting notice and ask what utilities will do about repeat outages.
 
 This independent civic tool works without an account. **You review, edit and send each message yourself.** The site cannot send email or confirm delivery.
 

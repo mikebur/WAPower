@@ -66,7 +66,7 @@ test('all five letters tie higher returns to reliability and give the recipient 
     assert.match(opening,/fewer and shorter outages/)
     assert.match(opening,/higher return for .*shareholders only (?:if|when|after)/)
     assert.match(opening,/lower (?:that |a |its )?return|earn less/)
-    assert.match(body.split('\n\n').find(s=>s.includes('regulatory fines')),/shareholders/)
+    assert.match(body.split('\n\n').find(s=>s.includes('Commission penalties')),/shareholders/)
     assert.doesNotMatch(body,/automatic outage credits|clean energy|Ofgem/)
     assert.ok(subjectLine(i,0,sender,match,false,'',0,false,now).options.some(s=>/return|profits/.test(s)))
   }
@@ -204,4 +204,27 @@ test('each office keeps its own fallback and stale or unverified contacts cannot
   assert.ok(other.every(c=>!c.email))
   assert.ok(contacts(3,match,new Date('2027-01-11T08:00:00Z')).every(c=>!c.email))
   assert.equal(contacts(2,match,now)[0].url,urls.districts)
+})
+
+test('UTC guidance is separate from the reporting notice and optional proposals',()=>{
+  const afterReply=new Date('2026-12-31T19:00:00Z')
+  for(const i of [0,1,2,3,4]){
+    const body=draft(i,1,sender,match,false,false,afterReply)
+    assert.match(body,/UTC staff confirmed.*cannot pass Commission penalties on to customers through rates/)
+    assert.match(body,/April 2027.*ten circuits with the most outages.*ten with the longest outages.*with and without major event days/)
+    assert.match(body,/SAIDI.*SAIFI.*past five.*planned outages.*public safety power shutoffs/)
+    assert.ok(body.includes('WAPower summary)\n'+urls.staffSummary))
+    assert.ok(body.includes('U-210590, pp. 1–2)\n'+urls.metrics))
+    assert.equal(new URL(urls.metrics).searchParams.get('docID'),'670')
+    assert.doesNotMatch(body,/automatic outage credits|clean energy|regulatory fines|U-215090|@gmail\.|@hotmail\./i)
+    assert.doesNotMatch(subjectLine(i,0,sender,match).options.join(' '),/who pays.*fines|keep utility fines/i)
+    if(i===1)assert.match(body,/alongside the annual reliability reports under WAC 480-100-398/)
+    if(i===3)assert.match(body,/ask our provider to share comparable local figures/)
+  }
+  for(const i of [0,4]){
+    const gas=draft(i,1,{...sender,service:'gas'},match,false,false,afterReply)
+    assert.ok(gas.includes(urls.staffSummary))
+    assert.ok(!gas.includes(urls.metrics))
+    assert.doesNotMatch(gas,/SAIDI|SAIFI|ten circuits|480-100-398/)
+  }
 })

@@ -1,3 +1,4 @@
+import { urls } from '../lib/records'
 import { ChevronDown, ExternalLink } from 'lucide-react'
 import {serviceMap,pbrURL,utcURL,energySources,publicSources} from '../lib/messages'
 
@@ -85,7 +86,8 @@ function StormComparison(){
     <p>In Great Britain, network shareholders fund compensation when operators miss guaranteed service standards. Qualifying storm payments rise every six hours after the deadline, so delays cost the company more. Customers don’t pay for those credits through their own bills.</p>
     <p>Ofgem also adjusts how much networks can earn based on the number and length of outages. In 2024–25 it reported a £9 million penalty for Northern Powergrid and a £2.1 million reward for SP Energy Networks. These figures use 2020–21 prices and were subject to a final severe-weather review.</p>
     <div className="linkrow"><Resource href={publicSources.shareholders}>Who pays, §5.64</Resource><Resource href={publicSources.funding}>Ofgem cost rules, §3.7</Resource><Resource href={publicSources.incentives}>Rewards and penalties, table 6</Resource></div>
-    <p>Washington could tie shareholder returns to fewer and shorter outages and prohibit utilities from adding fines or outage credits to customer bills. That would give shareholders a financial reason to prevent repeat failures. Spending on grid repairs and upgrades warrants separate review.</p>
+    <p>UTC staff confirmed that utilities cannot recover Commission penalties through customer rates. Tying shareholder returns to fewer and shorter outages and requiring shareholders to fund automatic credits are separate proposals. Spending on grid repairs and upgrades warrants separate review.</p>
+    <Resource href={urls.staffSummary}>UTC staff reply summarized by WAPower</Resource>
     <h3>What does a household receive?</h3>
     <table aria-label="Great Britain’s storm payments and PSE’s 120-hour guarantee">
       <thead><tr><th>Storm rules</th><th>Great Britain<br/>(Ofgem)</th><th>Washington<br/>(PSE)</th></tr></thead>
@@ -107,8 +109,8 @@ function WashingtonPolicy(){
     <p><strong>PSE’s revised 2026 proposal.</strong> For 2027, 2028 and 2029, PSE requested overall electric rate increases of 13.5%, 3.9% and 7.0% (UE-260005). For those same years, it requested gas increases of 13.9%, 2.7% and 2.8% (UG-260006).</p>
     <p>PSE requested a 10.8% return on equity, up from 9.9%. The Washington Attorney General’s office proposed 8.17%. Check the commission’s orders for decisions on these proposals and its comment page for participation deadlines.</p>
     <div className="linkrow"><Resource href={publicSources.proposal}>Revised PSE proposal, p. 8 (PDF)</Resource><Resource href={utcURL}>UTC comment instructions</Resource><Resource href={publicSources.ag}>Attorney General’s proposal</Resource><Resource href="https://www.utc.wa.gov/casedocket/2026/260005/orders">Case orders</Resource></div>
-    <p><strong>Performance-based regulation.</strong> PSE missed its annual outage duration target each year from 2020 through 2025. PSE’s 2025 report says that particular measure carried no financial penalty. The UTC examined how to link utility earnings to performance in docket U-210590. Check the latest notice for filing instructions.</p>
-    <div className="linkrow"><Resource href={publicSources.results}>Annual report cards</Resource><Resource href={publicSources.report}>2025 results (PDF)</Resource><Resource href={pbrURL}>Participation guidance</Resource><Resource href="https://www.utc.wa.gov/casedocket/2021/210590/docsets">UTC notices</Resource></div>
+    <p><strong>Performance-based regulation.</strong> PSE missed its annual outage duration target each year from 2020 through 2025. PSE’s 2025 report says that particular measure carried no financial penalty. For the April 2027 filings in U-210590, the UTC asked electric utilities to identify the ten worst circuits by outage frequency and separately by duration, with and without major event days. The notice did not set new penalties. Check the latest notice for filing instructions.</p>
+    <div className="linkrow"><Resource href={publicSources.results}>Annual report cards</Resource><Resource href={publicSources.report}>2025 results (PDF)</Resource><Resource href={urls.metrics}>December 29 reporting notice (PDF)</Resource><Resource href={pbrURL}>Participation guidance</Resource><Resource href="https://www.utc.wa.gov/casedocket/2021/210590/docsets">UTC notices</Resource></div>
     <p><strong>Cost recovery.</strong> In December 2025 the UTC disallowed certain Colstrip costs and ordered a $6.84 million PSE refund. That decision concerned generation costs, separate from storm compensation.</p>
     <Resource href="https://www.utc.wa.gov/news/2025/state-regulators-order-puget-sound-energy-refund-over-collected-rates">UTC refund order</Resource>
     <p><strong>Where PSE operates.</strong> PSE provides electricity in parts or all of Island, King, Kitsap, Kittitas, Pierce, Skagit, Thurston and Whatcom counties. Its natural gas network serves parts of King, Kittitas, Lewis, Pierce, Snohomish and Thurston counties. Check your bill to confirm your provider for each service.</p>

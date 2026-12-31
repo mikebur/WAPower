@@ -165,13 +165,13 @@ test('sender name and source links for personal drafts and optional clean energy
     const plain=draft(i,tone,profile,null)
     assert.equal(plain,draft(i,tone,profile,null,false))
     assert.doesNotMatch(plain,/clean energy|allowance|SEF-1T|carbon|UE-260896|141CEI/i)
-    assert.match(plain,/fines/)
+    assert.match(plain,/UTC staff confirmed that utilities cannot pass Commission penalties on to customers through rates/)
     assert.match(plain,/automatic.*credits/i)
     assert.ok(plain.split('\n').includes(profile.name))
     for(const field of [profile.mailing,profile.replyEmail,profile.phone])assert.equal(plain.includes(field),i<2)
     const britain=[r.ofgem,r.shareholders,r.funding,r.incentives]
     const paragraphs=plain.split('\n\n')
-    const fine=paragraphs.find(x=>x.includes('fines'))
+    const fine=paragraphs.find(x=>x.includes('Commission penalties'))
     assert.match(fine,/shareholders/i)
     assert.doesNotMatch(fine,/infrastructure|grid project|grid upgrade/i)
     assert.ok(paragraphs.some(x=>/infrastructure|repair schedules?|lines need work|schedule for (?:gas |maintenance)|plan for reducing outages/i.test(x)))
@@ -180,12 +180,13 @@ test('sender name and source links for personal drafts and optional clean energy
       assert.match(plain,/reliability targets|network earnings/)
       assert.equal(plain.includes('Northern Powergrid'),tone===1)
     }
+    const utcSources=[urls.staffSummary,urls.metrics]
     const shared=[
-      [urls.rates,urls.law,r.proposal,...(tone===1?[r.ag]:[]),r.report,r.results],
-      [urls.pbr,urls.law,r.report,r.tariff+'#page=1',...britain],
-      [urls.law,r.report,r.tariff+'#page=1',...britain],
-      [], // No local utility or ordinance may be assumed before a match.
-      [urls.projects]
+      [urls.rates,...utcSources,urls.law,r.proposal,...(tone===1?[r.ag]:[]),r.report,r.results],
+      [urls.pbr,...utcSources,urls.law,r.report,r.tariff+'#page=1',...britain],
+      [...utcSources,urls.law,r.report,r.tariff+'#page=1',...britain],
+      utcSources, // No specific local provider or ordinance is assumed.
+      [...utcSources,urls.projects]
     ][i]
     assert.deepEqual(plain.match(/https:\/\/\S+/g)??[],shared)
     const expanded=draft(i,tone,profile,null,true)
